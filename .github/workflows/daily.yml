@@ -19,7 +19,7 @@ on:
         required: true
         default: prepare
         type: choice
-        options: [prepare, morning, noon, evening]
+        options: [prepare, morning, noon, evening, check]   # check = 接続と投稿権限の確認だけ（投稿しない）
       dry_run:
         description: "テスト実行（実際には投稿しない）"
         type: boolean
@@ -77,7 +77,12 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Check connections (no posting)
+        if: steps.task.outputs.task == 'check'
+        run: python -m luna whoami
+
       - name: Install Japanese fonts
+        if: steps.task.outputs.task != 'check'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
 
       - name: Generate tomorrow's post
@@ -85,18 +90,22 @@ jobs:
         run: python -m luna prepare --date tomorrow
 
       - name: Build images, videos and preview page
+        if: steps.task.outputs.task != 'check'
         # 前日〜7日先まで。週1まとめ作成で作った1週間分を、投稿キットでまとめて確認できるように
         run: python -m luna build-site --date today --offsets=-1,0,1,2,3,4,5,6,7
 
       - uses: actions/configure-pages@v5
+        if: steps.task.outputs.task != 'check'
       - uses: actions/upload-pages-artifact@v3
+        if: steps.task.outputs.task != 'check'
         with:
           path: site
       - id: deploy
+        if: steps.task.outputs.task != 'check'
         uses: actions/deploy-pages@v4
 
       - name: Publish
-        if: steps.task.outputs.task != 'prepare'
+        if: steps.task.outputs.task != 'prepare' && steps.task.outputs.task != 'check'
         run: python -m luna publish --slot ${{ steps.task.outputs.task }} ${{ inputs.dry_run && '--dry-run' || '' }}
 
       - name: Save post data and publish log
