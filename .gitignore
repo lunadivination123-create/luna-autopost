@@ -4,6 +4,7 @@ __pycache__/
 site/
 media/
 *.pyc
+drafts/
 
 # 計画書とココナラ文案は公開しない（このパソコンにだけ置く）
 docs/ROADMAP.md

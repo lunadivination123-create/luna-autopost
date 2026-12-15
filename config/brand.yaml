@@ -112,7 +112,8 @@ platforms:
     max_chars: 500
     topic_tag: "占い"          # Threadsはトピックタグ1つ
   x:
-    enabled: true              # 従量課金（1投稿 約$0.015）。APIキー未設定なら自動でスキップ
+    enabled: false             # 自動投稿は従量課金（1投稿 約$0.015）なので切ってある。文章は投稿キットからコピーして手動投稿
+                               # 自動にしたくなったら true にして、XのAPIキーを登録する
     posts_per_day: 2
     max_weighted_chars: 280    # 日本語は1文字=2カウント → 実質140文字
   tiktok:

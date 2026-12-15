@@ -1,8 +1,10 @@
 """コマンド一覧:  python -m luna <コマンド> --help
 
   sky            その日の天体情報を表示
-  prepare        投稿を生成（Claude）して content/日付/post.json に保存
-  check          保存済みの投稿をNGワード・文字数チェック
+  prepare        投稿を生成（Claude API）して content/日付/post.json に保存。APIキーがなければ何もしない
+  brief          週1まとめ作成: 次の7日分のお題とルールを drafts/brief.md に書き出す
+  save           週1まとめ作成: drafts/日付.json を検査して content/ に保存
+  check         保存済みの投稿をNGワード・文字数チェック
   build-site     画像・動画・確認ページを site/ に作る
   publish        時間帯（morning / noon / evening）の投稿を各SNSへ公開
   whoami         Instagram / Threads のユーザーIDを調べて .env に保存
@@ -102,10 +104,18 @@ def cmd_sky(args) -> int:
 
 
 def cmd_prepare(args) -> int:
-    from .generator import generate_note_draft, generate_post
-
     d = parse_date(args.date)
     existing = load_post(d)
+    if not env("ANTHROPIC_API_KEY"):
+        # 週1まとめ作成モード: 投稿文は Claude のプランで作って content/ に入れておく
+        if existing:
+            print(f"{d} の投稿はすでにあります（週1まとめ作成モード）")
+        else:
+            print(f"::warning::{d} の投稿がまだありません。Claudeに「来週分を作って」と頼んでください（APIキー未設定のため自動生成はしません）")
+        return 0
+
+    from .generator import generate_note_draft, generate_post
+
     if existing and not args.force:
         print(f"{d} の投稿はすでにあります（作り直すときは --force）")
     else:
@@ -125,6 +135,44 @@ def cmd_prepare(args) -> int:
             note_path.write_text(generate_note_draft(d), encoding="utf-8")
             print(f"  → {note_path.relative_to(ROOT)}")
     return 0
+
+
+def cmd_brief(args) -> int:
+    from .manual import DRAFTS_DIR, brief_text, next_start
+
+    start = next_start() if args.start == "auto" else parse_date(args.start)
+    DRAFTS_DIR.mkdir(exist_ok=True)
+    out = DRAFTS_DIR / "brief.md"
+    out.write_text(brief_text(start, args.days), encoding="utf-8")
+    end = start + dt.timedelta(days=args.days - 1)
+    print(f"{start}〜{end} のブリーフを {out.relative_to(ROOT)} に書き出しました")
+    print(f"各日の下書きを drafts/<日付>.json に書いて、python -m luna save drafts/*.json を実行してください")
+    return 0
+
+
+def cmd_save(args) -> int:
+    import glob
+    from pathlib import Path
+
+    from .manual import save_draft
+
+    files = sorted({Path(f) for pattern in args.files for f in (glob.glob(pattern) or [pattern])})
+    files = [f for f in files if f.suffix == ".json"]
+    if not files:
+        print("保存する .json ファイルがありません")
+        return 1
+    failed = 0
+    for f in files:
+        ok, problems = save_draft(f, force=args.force)
+        if ok:
+            print(f"✓ {f.stem}: 保存しました")
+        else:
+            failed += 1
+            print(f"✗ {f.name}: 保存していません")
+            for p in problems:
+                print(f"    - {p}")
+    print(f"保存 {len(files) - failed}件 / 要修正 {failed}件")
+    return 1 if failed else 0
 
 
 def cmd_check(args) -> int:
@@ -370,6 +418,8 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("sky"); p.add_argument("--date"); p.set_defaults(fn=cmd_sky)
     p = sub.add_parser("prepare"); p.add_argument("--date", default="tomorrow"); p.add_argument("--force", action="store_true"); p.set_defaults(fn=cmd_prepare)
+    p = sub.add_parser("brief"); p.add_argument("--start", default="auto"); p.add_argument("--days", type=int, default=7); p.set_defaults(fn=cmd_brief)
+    p = sub.add_parser("save"); p.add_argument("files", nargs="+"); p.add_argument("--force", action="store_true"); p.set_defaults(fn=cmd_save)
     p = sub.add_parser("check"); p.add_argument("--date", default="tomorrow"); p.set_defaults(fn=cmd_check)
     p = sub.add_parser("build-site"); p.add_argument("--date", default="today"); p.add_argument("--offsets", default="-1,0,1"); p.add_argument("--no-video", action="store_true"); p.set_defaults(fn=cmd_build_site)
     p = sub.add_parser("publish"); p.add_argument("--slot", required=True, choices=list(SLOTS)); p.add_argument("--date", default="today"); p.add_argument("--dry-run", action="store_true"); p.set_defaults(fn=cmd_publish)

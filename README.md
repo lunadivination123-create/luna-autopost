@@ -7,19 +7,26 @@
 
 ---
 
+## 投稿文の作り方（今の運用：API代0円）
+
+- **週1回、Claude Code に「来週分を作って」と頼みます。** Claudeのプラン内で7日分の投稿文（カルーセル・キャプション・Threads 3本・X 2本・TikTokキャプション）をまとめて作り、検査してからGitHubに上げます。
+- 手順の詳細は [CLAUDE.md](CLAUDE.md) にあります（Claude Code が自動で読みます）。
+- `ANTHROPIC_API_KEY` を設定すると、毎晩21:30に翌日分を自動で作る方式にも切り替えられます（従量課金。下の「2.」）。
+
 ## 何が自動で動くか
 
 | 時刻（日本時間） | 処理 |
 |---|---|
-| 21:30 | 翌日分を生成する。Claudeが天体情報をもとに、カルーセル画像・キャプション・Threads 3本・X 2本・TikTokキャプションを作る。月曜分を作るときは note 下書きも作る |
-| 07:30 | Threads（朝）、X（朝） |
+| 21:30 | 翌日分の投稿文があるか確認する（APIキーがあるときだけ、なければ自動で作る） |
+| 07:30 | Threads（朝） |
 | 12:15 | 前日のカルーセルを縦動画にした**リール**、Threads（昼） |
-| 20:30 | **Instagramカルーセル**、Threads（夜）、X（夜） |
+| 20:30 | **Instagramカルーセル**、Threads（夜） |
 | 毎週月曜 | Instagram・Threadsのトークンを自動更新（60日で切れるため） |
 
-- **TikTok と note は手動で投稿します**（公式APIの制約のため）。
+- **X・TikTok・note は手動で投稿します**（XはAPIが有料、TikTok・noteは公式APIの制約のため）。
   - 「投稿キット」ページ（GitHub Pages）をスマホで開きます。
-  - **動画を保存 → TikTokアプリで投稿 → キャプションをコピーして貼り付け**。約30秒です。
+  - **TikTok：動画を保存 → TikTokアプリで投稿 → キャプションをコピーして貼り付け**。約30秒です。
+  - **X：投稿文をコピーしてXアプリに貼り付け**。約10秒です。
   - TikTokでは、アプリ内で流行りの音源を付けると伸びやすくなります。
 
 ### 安全装置
@@ -63,7 +70,8 @@ gh api -X POST repos/{owner}/luna-autopost/pages -f build_type=workflow
 
 5. 公開URLは `https://<ユーザー名>.github.io/luna-autopost` になります。これが `PUBLIC_BASE_URL` です。
 
-### 2. Claude API キー（投稿文の生成に使う）
+### 2. Claude API キー（任意・今は使っていません）
+今は週1回 Claude Code でまとめて作る運用なので、この手順は不要です。毎晩自動で作る方式にしたくなったときだけ行います。
 1. https://console.anthropic.com でアカウントを作る。
 2. 支払い方法を登録し、**API Keys** でキーを作る。
 3. 目安の費用は月500〜1,000円です。
@@ -87,7 +95,8 @@ gh api -X POST repos/{owner}/luna-autopost/pages -f build_type=workflow
    5. アプリの設定で **Threads App Secret** を確認し、`THREADS_APP_SECRET` に入れる。
 5. 自分のアカウントにだけ投稿する使い方なので、**アプリ審査は不要**です。
 
-### 4. X（任意）
+### 4. X（任意・今は自動投稿オフ）
+今は `config/brand.yaml` で `x: enabled: false` にしてあり、投稿キットからコピーして手動で投稿します。自動にしたいときだけ以下を行い、`enabled: true` に戻します。
 1. https://developer.x.com で開発者登録し、Appを作る。
 2. **User authentication settings** の権限を **Read and write** にする。
 3. その**あとで** Access Token / Secret を発行する。順番を逆にすると、読み取り専用のトークンになってしまいます。
@@ -163,15 +172,17 @@ gh variable set LUNA_SCHEDULE --body on --repo <ユーザー名>/luna-autopost
 
 | いつ | やること | 時間 |
 |---|---|---|
-| 毎朝（承認モードの間だけ） | 投稿キットで今日の分を確認し、GitHubの `approved.txt` に日付（例 `2026-12-20`）を1行足す | 3分 |
+| 毎週1回 | Claude Code に「来週分を作って」と頼み、投稿キットで7日分を確認する | 10分 |
+| 承認モードの間 | 確認してOKな日を Claude に伝える（`approved.txt` に日付が入る） | 1分 |
 | 毎日 | TikTok：投稿キットから動画を保存して投稿する | 1分 |
+| 毎日 | X：投稿キットから朝・夜の投稿文をコピーして投稿する | 1分 |
 | 毎日 | コメント・DMへの返信と、同じジャンルのアカウントとの交流（手動） | 15分 |
-| 毎週月曜 | note 下書きを確認・加筆して、noteに公開する | 20分 |
+| 毎週（任意） | note：書きたい週は Claude Code に「今週のnoteも書いて」と頼み、確認・加筆して公開する（APIなしの運用では自動の下書きは作られません） | 20分 |
 | 毎週日曜 | Instagramインサイトで「保存数・フォロー数」が多かった投稿をメモし、`brand.yaml` の曜日テーマを調整する | 15分 |
 
 **内容を直したいとき**
 - GitHubで `content/日付/post.json` を直接編集してOKです。画像は投稿の直前に作り直されます。
-- 気に入らない日は、GitHubの Actions で `prepare` を実行する前に `post.json` を消してください。そうすると作り直されます。
+- 気に入らない日は、Claude Code に「12/20を作り直して」のように頼んでください。
 
 ---
 
