@@ -28,7 +28,7 @@ import requests
 
 from . import compliance
 from .astro import sky_for
-from .settings import ROOT, approved_dates, brand, env, is_approved, load_post, parse_date, post_dir, public_url, save_post
+from .settings import JST, ROOT, approved_dates, brand, env, is_approved, load_post, parse_date, post_dir, public_url, save_post
 
 SECRET_KEYS = [
     "ANTHROPIC_API_KEY", "PUBLIC_BASE_URL",
@@ -352,9 +352,13 @@ def cmd_whoami(args) -> int:
             if info.get("user_id"):
                 _set_env_value("IG_USER_ID", str(info["user_id"]))
                 print("  → .env の IG_USER_ID に保存しました")
+                if len(info.get("all") or []) > 1:
+                    print(f"  （このトークンで使えるアカウント: {', '.join(info['all'])}）")
                 q = instagram.InstagramPublisher(str(info["user_id"]), env("IG_ACCESS_TOKEN")).quota()
                 usage = (q.get("data") or [{}])[0].get("quota_usage", "?")
                 print(f"  投稿の権限: OK（直近24時間の投稿数 {usage}）")
+                if instagram.is_unified(env("IG_ACCESS_TOKEN")):
+                    print(f"  方式: 統合ログイン / トークンの期限: {_expiry_text(instagram.token_expiry(env('IG_ACCESS_TOKEN')))}")
         except PublishError as e:
             failures += 1
             print(f"Instagram: {e}")
@@ -375,6 +379,14 @@ def cmd_whoami(args) -> int:
     else:
         print("Threads: .env に THREADS_ACCESS_TOKEN がありません（python -m luna threads-login で取得）")
     return 1 if failures else 0
+
+
+def _expiry_text(ts: int | None) -> str:
+    if ts is None:
+        return "確認できませんでした"
+    if ts == 0:
+        return "なし（更新不要）"
+    return dt.datetime.fromtimestamp(ts, JST).strftime("%Y-%m-%d まで")
 
 
 def _threads_redirect_uri() -> str | None:
@@ -458,6 +470,15 @@ def cmd_refresh_tokens(args) -> int:
             continue
         try:
             data = fn(token)
+            if data is None:  # 統合ログインのトークン（Instagram）
+                from .publishers import instagram
+
+                ts = instagram.token_expiry(token)
+                print(f"{name}: 統合ログインのトークン。期限: {_expiry_text(ts)}")
+                if ts and ts - time.time() < 14 * 86400:
+                    failures += 1
+                    print(f"{name}: 期限が近いので、Metaのアプリ画面で「トークンを生成」し直して登録してください")
+                continue
             new = data["access_token"]
             days = int(data.get("expires_in", 0)) // 86400
             if args.update_github:

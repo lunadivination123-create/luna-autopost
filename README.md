@@ -83,11 +83,14 @@ gh api -X POST repos/{owner}/luna-autopost/pages -f build_type=workflow
 
 1. https://developers.facebook.com に Facebook アカウントでログインし、開発者登録をする。
 2. 「マイアプリ → アプリを作成」で Instagram 用のアプリを作る（アプリ名は例 `Luna Autopost`。「Insta」「Threads」などの商標は名前に入れられません）。
-3. **Instagram の設定**
-   1. ユースケースで Instagram（Instagramでメッセージとコンテンツを管理）を選ぶ。
-   2. 「InstagramログインによるAPI設定 → アクセストークンを生成 → アカウントを追加」で `@luna28403` でログインする。
-      - テスターの招待が必要と出たら、「アプリの役割 → 役割」で **Instagramテスター**に追加し、Instagram（ブラウザ版）の「設定 → ウェブサイトのアクセス許可 → アプリとウェブサイト → テスターへの招待」で承認する。
-   3. 出てきたトークンを `.env` の `IG_ACCESS_TOKEN` に貼る（有効60日。以後は毎週自動更新）。
+3. **Instagram の設定**（2026年以降の新しいアプリは「統合ログイン」方式）
+   1. ユースケース「Instagramでメッセージとコンテンツを管理」→「カスタマイズ」→「**API setup with Unified login**」を開く。
+   2. 「1. アプリを設定する」で設定（Instagramログイン対応）が「選択済み」になっていることを確認する。リダイレクトURLを求められたら `PUBLIC_BASE_URL` の末尾に `/` を付けたURLを登録する。
+   3. 「**アクセストークンを生成**」→「アカウントを追加」で `@luna28403` を **Instagramテスター**として招待する。
+   4. ブラウザ版Instagramの「設定 → ウェブサイトのアクセス許可 → アプリとウェブサイト → テスターへの招待」で承認する。
+   5. 表に `@luna28403` が出たら「**トークンを生成**」→ ログインして許可 → 出てきたトークンを `.env` の `IG_ACCESS_TOKEN` に貼る（**一度しか表示されません**）。
+   - 統合ログインのトークンは「EAA…」で始まり、graph.facebook.com 経由で投稿します（自動で判別）。期限は `whoami` で表示されます。
+   - 古いアプリの「InstagramログインによるAPI設定」で作ったトークン（「IG…」で始まる）もそのまま使えます。
 4. **Threads の設定**
    1. ユースケース「**Threads APIにアクセス**」でアプリを作る（Instagramと同じアプリに追加できない場合は、Threads用にもう1つ作る）。
    2. 権限 `threads_content_publish` を「追加」する（`threads_basic` は最初から入っています）。
