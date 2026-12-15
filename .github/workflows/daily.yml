@@ -1,0 +1,111 @@
+# 毎日の自動投稿
+#   21:30 JST  翌日分の投稿を生成（承認モードなら、ここで確認ページに出る）
+#   07:30 JST  朝: Threads 1本目 + X 1本目
+#   12:15 JST  昼: 前日カルーセルのリール + Threads 2本目
+#   20:30 JST  夜: Instagram カルーセル + Threads 3本目 + X 2本目
+# ※ GitHubの定時実行は混雑時に5〜30分ほど遅れることがあります
+name: Luna daily
+
+on:
+  schedule:
+    - cron: "30 12 * * *"   # 21:30 JST
+    - cron: "30 22 * * *"   # 07:30 JST
+    - cron: "15 3 * * *"    # 12:15 JST
+    - cron: "30 11 * * *"   # 20:30 JST
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "実行する処理"
+        required: true
+        default: prepare
+        type: choice
+        options: [prepare, morning, noon, evening]
+      dry_run:
+        description: "テスト実行（実際には投稿しない）"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: luna
+  cancel-in-progress: false
+
+jobs:
+  run:
+    # 定時実行は、リポジトリ変数 LUNA_SCHEDULE を on にするまで動かない（手動のテスト実行はいつでもできる）
+    if: github.event_name != 'schedule' || vars.LUNA_SCHEDULE == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PUBLIC_BASE_URL: ${{ secrets.PUBLIC_BASE_URL }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+      THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+      X_API_KEY: ${{ secrets.X_API_KEY }}
+      X_API_SECRET: ${{ secrets.X_API_SECRET }}
+      X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+      X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decide task
+        id: task
+        run: |
+          case "${{ github.event.schedule }}" in
+            "30 12 * * *") T=prepare ;;
+            "30 22 * * *") T=morning ;;
+            "15 3 * * *")  T=noon ;;
+            "30 11 * * *") T=evening ;;
+            *) T="${{ inputs.task }}" ;;
+          esac
+          echo "task=$T" >> "$GITHUB_OUTPUT"
+          echo "処理: $T"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Install Japanese fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+
+      - name: Generate tomorrow's post
+        if: steps.task.outputs.task == 'prepare'
+        run: python -m luna prepare --date tomorrow
+
+      - name: Build images, videos and preview page
+        run: python -m luna build-site --date today --offsets=-1,0,1
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Publish
+        if: steps.task.outputs.task != 'prepare'
+        run: python -m luna publish --slot ${{ steps.task.outputs.task }} ${{ inputs.dry_run && '--dry-run' || '' }}
+
+      - name: Save post data and publish log
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content approved.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "luna: ${{ steps.task.outputs.task }} $(TZ=Asia/Tokyo date +%F)"
+            git pull --rebase
+            git push
+          fi

@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+site/
+media/
+*.pyc
+
+# 計画書とココナラ文案は公開しない（このパソコンにだけ置く）
+docs/ROADMAP.md
+docs/coconala_services.md

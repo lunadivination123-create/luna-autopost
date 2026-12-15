@@ -1,0 +1,24 @@
+# Instagram / Threads のアクセストークン（60日で失効）を毎週更新し、GitHub Secrets を書き換える
+# 必要: Secrets に GH_SECRETS_PAT（このリポジトリの「Secrets: Read and write」権限を持つ Fine-grained トークン）
+name: Luna token refresh
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"   # 毎週月曜 10:00 JST
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+      GH_TOKEN: ${{ secrets.GH_SECRETS_PAT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m luna refresh-tokens --update-github
