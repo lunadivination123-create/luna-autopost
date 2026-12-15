@@ -7,8 +7,9 @@
   check         保存済みの投稿をNGワード・文字数チェック
   build-site     画像・動画・確認ページを site/ に作る
   publish        時間帯（morning / noon / evening）の投稿を各SNSへ公開
-  whoami         Instagram / Threads のユーザーIDを調べて .env に保存
-  threads-token  Threadsの短期トークンを長期トークン（60日）に交換して .env に保存
+  whoami         Instagram / Threads の接続と投稿権限を確認し、ユーザーIDを .env に保存（投稿はしない）
+  threads-login  Threadsにログインして長期トークン（60日）を .env に保存（認証ウィンドウ方式）
+  threads-token  Threadsの短期トークンを長期トークン（60日）に交換して .env に保存（短期トークンが手元にある場合）
   refresh-tokens Instagram / Threads のトークンを更新（GitHubのSecretsも更新可）
   push-secrets   .env の値を GitHub の Secrets に登録（gh コマンドを使用）
 """
@@ -21,6 +22,7 @@ import os
 import subprocess
 import sys
 import time
+import urllib.parse
 
 import requests
 
@@ -33,6 +35,7 @@ SECRET_KEYS = [
     "IG_USER_ID", "IG_ACCESS_TOKEN",
     "THREADS_USER_ID", "THREADS_ACCESS_TOKEN",
     "X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET",
+    "GH_SECRETS_PAT",  # トークン自動更新（refresh-tokens.yml）が Secrets を書き換えるために使う
 ]
 
 # 時間帯ごとに何を出すか
@@ -339,19 +342,88 @@ def _x(dry: bool):
 
 
 def cmd_whoami(args) -> int:
-    from .publishers import instagram, threads
+    from .publishers import PublishError, instagram, threads
 
+    failures = 0
     if env("IG_ACCESS_TOKEN"):
-        info = instagram.whoami(env("IG_ACCESS_TOKEN"))
-        print(f"Instagram: @{info.get('username')}  user_id={info.get('user_id')}")
-        if info.get("user_id"):
-            _set_env_value("IG_USER_ID", str(info["user_id"]))
-            print("  → .env の IG_USER_ID に保存しました")
+        try:
+            info = instagram.whoami(env("IG_ACCESS_TOKEN"))
+            print(f"Instagram: @{info.get('username')}  user_id={info.get('user_id')}")
+            if info.get("user_id"):
+                _set_env_value("IG_USER_ID", str(info["user_id"]))
+                print("  → .env の IG_USER_ID に保存しました")
+                q = instagram.InstagramPublisher(str(info["user_id"]), env("IG_ACCESS_TOKEN")).quota()
+                usage = (q.get("data") or [{}])[0].get("quota_usage", "?")
+                print(f"  投稿の権限: OK（直近24時間の投稿数 {usage}）")
+        except PublishError as e:
+            failures += 1
+            print(f"Instagram: {e}")
+    else:
+        print("Instagram: .env に IG_ACCESS_TOKEN がありません")
     if env("THREADS_ACCESS_TOKEN"):
-        info = threads.whoami(env("THREADS_ACCESS_TOKEN"))
-        print(f"Threads: @{info.get('username')}  id={info.get('id')}")
-        _set_env_value("THREADS_USER_ID", str(info["id"]))
-        print("  → .env の THREADS_USER_ID に保存しました")
+        try:
+            info = threads.whoami(env("THREADS_ACCESS_TOKEN"))
+            print(f"Threads: @{info.get('username')}  id={info.get('id')}")
+            _set_env_value("THREADS_USER_ID", str(info["id"]))
+            print("  → .env の THREADS_USER_ID に保存しました")
+            q = threads.quota(str(info["id"]), env("THREADS_ACCESS_TOKEN"))
+            usage = (q.get("data") or [{}])[0].get("quota_usage", "?")
+            print(f"  投稿の権限: OK（直近24時間の投稿数 {usage}）")
+        except PublishError as e:
+            failures += 1
+            print(f"Threads: {e}")
+    else:
+        print("Threads: .env に THREADS_ACCESS_TOKEN がありません（python -m luna threads-login で取得）")
+    return 1 if failures else 0
+
+
+def _threads_redirect_uri() -> str | None:
+    base = env("PUBLIC_BASE_URL")
+    return base.rstrip("/") + "/" if base else None
+
+
+def _extract_auth_code(raw: str) -> str:
+    """戻り先URLをまるごと貼っても、コードだけ貼っても受け付ける（末尾の #_ は外す）。"""
+    raw = raw.strip().strip('"').strip("'")
+    if "code=" in raw:
+        query = urllib.parse.urlsplit(raw).query if "://" in raw else raw.split("?", 1)[-1]
+        found = urllib.parse.parse_qs(query).get("code")
+        raw = found[0] if found else raw.split("code=", 1)[1]
+    return raw.split("#", 1)[0].strip()
+
+
+def cmd_threads_login(args) -> int:
+    from .publishers import PublishError, threads
+
+    app_id, secret, redirect = env("THREADS_APP_ID"), env("THREADS_APP_SECRET"), _threads_redirect_uri()
+    missing = [k for k, v in (("THREADS_APP_ID", app_id), ("THREADS_APP_SECRET", secret), ("PUBLIC_BASE_URL", redirect)) if not v]
+    if missing:
+        print(".env に " + "・".join(missing) + " を書いてから実行してください")
+        return 1
+    raw = env("THREADS_AUTH_CODE")
+    if not raw:
+        print("1. Metaアプリの Threads の設定で「有効なOAuthリダイレクトURI」に、次のURLを登録して保存:")
+        print(f"   {redirect}")
+        print("2. 次のURLをブラウザで開き、Lunaのアカウントで「許可」を押す:")
+        print(f"   {threads.authorize_url(app_id, redirect)}")
+        print("3. 移動した先（投稿キットのページ）のアドレスをまるごとコピーし、.env の THREADS_AUTH_CODE= のあとに貼って保存")
+        print("4. もう一度 python -m luna threads-login を実行（コードの有効期限は1時間・1回限り）")
+        return 0
+    code = _extract_auth_code(raw)
+    _set_env_value("THREADS_AUTH_CODE", "")  # 1回限りのコードなので、成否にかかわらず消す
+    try:
+        short = threads.exchange_code(app_id, secret, code, redirect)["access_token"]
+        data = threads.exchange_long_lived(short, secret)
+        token = data["access_token"]
+        _set_env_value("THREADS_ACCESS_TOKEN", token)
+        info = threads.whoami(token)
+    except PublishError as e:
+        print(f"うまくいきませんでした: {e}")
+        print("コードは1時間・1回限りです。手順2からやり直してください（python -m luna threads-login で案内が出ます）")
+        return 1
+    _set_env_value("THREADS_USER_ID", str(info["id"]))
+    days = int(data.get("expires_in", 0)) // 86400
+    print(f"Threads: @{info.get('username')} と接続しました（トークンは .env に保存。有効 {days} 日、以後は毎週自動更新）")
     return 0
 
 
@@ -424,6 +496,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("build-site"); p.add_argument("--date", default="today"); p.add_argument("--offsets", default="-1,0,1"); p.add_argument("--no-video", action="store_true"); p.set_defaults(fn=cmd_build_site)
     p = sub.add_parser("publish"); p.add_argument("--slot", required=True, choices=list(SLOTS)); p.add_argument("--date", default="today"); p.add_argument("--dry-run", action="store_true"); p.set_defaults(fn=cmd_publish)
     p = sub.add_parser("whoami"); p.set_defaults(fn=cmd_whoami)
+    p = sub.add_parser("threads-login"); p.set_defaults(fn=cmd_threads_login)
     p = sub.add_parser("threads-token"); p.set_defaults(fn=cmd_threads_token)
     p = sub.add_parser("refresh-tokens"); p.add_argument("--update-github", action="store_true"); p.set_defaults(fn=cmd_refresh_tokens)
     p = sub.add_parser("push-secrets"); p.add_argument("--repo", help="例: yourname/luna-autopost"); p.set_defaults(fn=cmd_push_secrets)

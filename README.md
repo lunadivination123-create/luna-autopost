@@ -77,23 +77,24 @@ gh api -X POST repos/{owner}/luna-autopost/pages -f build_type=workflow
 3. 目安の費用は月500〜1,000円です。
 
 ### 3. Meta（Instagram・Threads）の開発者アプリ
-1. https://developers.facebook.com で「マイアプリ → アプリを作成」を選ぶ。
-2. ユースケースで次の2つを追加する。
-   - **「Instagram APIを使用して…（Instagramログイン）」**
-   - **「Threads APIにアクセス」**
+自分のアカウントにだけ投稿する使い方なので、**アプリ審査は不要**です（開発モードのままでOK）。
+
+**事前に**：Instagram `@luna28403` を**プロアカウント（クリエイター）**にしておく（Instagramアプリ → 設定 → アカウントの種類とツール）。
+
+1. https://developers.facebook.com に Facebook アカウントでログインし、開発者登録をする。
+2. 「マイアプリ → アプリを作成」で Instagram 用のアプリを作る（アプリ名は例 `Luna Autopost`。「Insta」「Threads」などの商標は名前に入れられません）。
 3. **Instagram の設定**
-   1. 「アプリの役割」で `@luna28403` を **Instagramテスター**に追加する。
-   2. Instagramアプリの「設定 → ウェブサイトの許可 → アプリとウェブサイト → テスターへの招待」で承認する。
-   3. 「Instagramログインによる API設定 → アクセストークンを生成」で、アカウントを追加してトークンを発行する。
-   4. 出てきたトークンが `IG_ACCESS_TOKEN` です（有効期限60日。自動更新されます）。
-   5. 権限は `instagram_business_basic` と `instagram_business_content_publish` が必要です。
+   1. ユースケースで Instagram（Instagramでメッセージとコンテンツを管理）を選ぶ。
+   2. 「InstagramログインによるAPI設定 → アクセストークンを生成 → アカウントを追加」で `@luna28403` でログインする。
+      - テスターの招待が必要と出たら、「アプリの役割 → 役割」で **Instagramテスター**に追加し、Instagram（ブラウザ版）の「設定 → ウェブサイトのアクセス許可 → アプリとウェブサイト → テスターへの招待」で承認する。
+   3. 出てきたトークンを `.env` の `IG_ACCESS_TOKEN` に貼る（有効60日。以後は毎週自動更新）。
 4. **Threads の設定**
-   1. 同じアプリで `@luna28403` を **Threadsテスター**に追加する。
-   2. Threadsアプリの「設定 → アカウント → ウェブサイトの許可 → 招待」で承認する。
-   3. 権限 `threads_basic` と `threads_content_publish` でユーザートークンを発行する。
-   4. 発行したトークンを `THREADS_SHORT_TOKEN` に入れる。
-   5. アプリの設定で **Threads App Secret** を確認し、`THREADS_APP_SECRET` に入れる。
-5. 自分のアカウントにだけ投稿する使い方なので、**アプリ審査は不要**です。
+   1. ユースケース「**Threads APIにアクセス**」でアプリを作る（Instagramと同じアプリに追加できない場合は、Threads用にもう1つ作る）。
+   2. 権限 `threads_content_publish` を「追加」する（`threads_basic` は最初から入っています）。
+   3. 「設定」で **ThreadsアプリID** と **Threads app secret** を `.env` の `THREADS_APP_ID` / `THREADS_APP_SECRET` に貼る。
+   4. 同じ画面の「有効なOAuthリダイレクトURI」に `PUBLIC_BASE_URL` の末尾に `/` を付けたURLを登録して保存する（例 `https://ユーザー名.github.io/luna-autopost/`）。
+   5. 「アプリの役割 → 役割 → メンバーを追加」で `luna28403` を **Threadsテスター**に追加し、Threads（ブラウザ版）の「設定 → アカウント → ウェブサイトのアクセス許可 → 招待」で承認する。
+   6. トークンは下の「5.」の `threads-login` で取得します。
 
 ### 4. X（任意・今は自動投稿オフ）
 今は `config/brand.yaml` で `x: enabled: false` にしてあり、投稿キットからコピーして手動で投稿します。自動にしたいときだけ以下を行い、`enabled: true` に戻します。
@@ -120,37 +121,26 @@ Copy-Item .env.example .env
 2. 次のコマンドを順に実行する。
 
 ```powershell
-.\.venv\Scripts\python -m luna threads-token
-```
-```powershell
 .\.venv\Scripts\python -m luna whoami
 ```
 ```powershell
-.\.venv\Scripts\python -m luna prepare --date tomorrow
-```
-```powershell
-.\.venv\Scripts\python -m luna build-site --offsets=0,1
+.\.venv\Scripts\python -m luna threads-login
 ```
 
-- `threads-token`：Threadsのトークンを60日有効の長期トークンに交換する
-- `whoami`：ユーザーIDを調べて `.env` に保存する
-- `prepare`：明日分を試しに生成する（Claude APIを使います）
-- `build-site`：画像と確認ページを作る
-
-`site\index.html` をブラウザで開くと、画像・動画・文章を確認できます。
+- `whoami`：Instagramにつながるか・投稿の権限があるかを確かめ、ユーザーIDを `.env` に保存する（投稿はしません）
+- `threads-login`：1回目はThreadsの許可ページのURLが出る。許可したあと移動した先のアドレスを `.env` の `THREADS_AUTH_CODE` に貼って、もう一度実行すると、60日有効のトークンが `.env` に保存される
 
 ### 6. GitHub に秘密情報を登録する
-1. 次を実行する（`.env` の中身が GitHub の Secrets に暗号化して登録されます）。
+1. トークンの毎週自動更新用に **Fine-grained personal access token** を作る。
+   - 作成場所：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens
+   - 対象：このリポジトリだけ（Only select repositories → luna-autopost）
+   - 権限：Repository permissions の **Secrets: Read and write**
+   - 作ったトークンを `.env` の `GH_SECRETS_PAT` に貼る。
+2. 次を実行する（`.env` の中身が GitHub の Secrets に暗号化して登録されます。値は表示されません）。
 
 ```powershell
 .\.venv\Scripts\python -m luna push-secrets --repo <ユーザー名>/luna-autopost
 ```
-
-2. トークンの自動更新用に **Fine-grained personal access token** を作る。
-   - 作成場所：GitHub → Settings → Developer settings
-   - 対象：このリポジトリだけ
-   - 権限：**Secrets: Read and write**
-3. 作ったトークンを、リポジトリの Settings → Secrets → Actions に `GH_SECRETS_PAT` という名前で登録する。
 
 ### 7. 動作確認（実際には投稿されない）
 1. リポジトリの **Actions → Luna daily → Run workflow** を開く。

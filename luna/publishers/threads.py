@@ -2,12 +2,17 @@
 from __future__ import annotations
 
 import time
+from urllib.parse import urlencode
 
 import requests
 
 from . import PublishError, raise_for_api
 
-BASE = "https://graph.threads.net/v1.0"
+# 2025年にドメインが threads.net → threads.com に変わった（旧ドメインも当面使えるが、公式ドキュメントに合わせる）
+GRAPH = "https://graph.threads.com"
+BASE = f"{GRAPH}/v1.0"
+AUTHORIZE = "https://threads.com/oauth/authorize"
+SCOPES = "threads_basic,threads_content_publish"
 
 
 class ThreadsPublisher:
@@ -86,7 +91,7 @@ def whoami(token: str) -> dict:
 
 def exchange_long_lived(short_token: str, app_secret: str) -> dict:
     resp = requests.get(
-        "https://graph.threads.net/access_token",
+        f"{GRAPH}/access_token",
         params={"grant_type": "th_exchange_token", "client_secret": app_secret, "access_token": short_token},
         timeout=30,
     )
@@ -95,8 +100,40 @@ def exchange_long_lived(short_token: str, app_secret: str) -> dict:
 
 def refresh_token(token: str) -> dict:
     resp = requests.get(
-        "https://graph.threads.net/refresh_access_token",
+        f"{GRAPH}/refresh_access_token",
         params={"grant_type": "th_refresh_token", "access_token": token},
         timeout=30,
     )
     return raise_for_api(resp, "Threads トークン更新")
+
+
+def authorize_url(app_id: str, redirect_uri: str) -> str:
+    """ブラウザで開く認証ウィンドウのURL。許可すると redirect_uri に ?code=... が付いて戻ってくる。"""
+    q = {"client_id": app_id, "redirect_uri": redirect_uri, "scope": SCOPES, "response_type": "code"}
+    return f"{AUTHORIZE}?{urlencode(q)}"
+
+
+def exchange_code(app_id: str, app_secret: str, code: str, redirect_uri: str) -> dict:
+    """認証コード（1時間・1回限り）を短期トークンに交換する。"""
+    resp = requests.post(
+        f"{GRAPH}/oauth/access_token",
+        data={
+            "client_id": app_id,
+            "client_secret": app_secret,
+            "grant_type": "authorization_code",
+            "redirect_uri": redirect_uri,
+            "code": code,
+        },
+        timeout=30,
+    )
+    return raise_for_api(resp, "Threads 認証コードの交換")
+
+
+def quota(user_id: str, token: str) -> dict:
+    """投稿上限の確認（投稿の権限があるかの確認にも使う。実際には投稿しない）。"""
+    resp = requests.get(
+        f"{BASE}/{user_id}/threads_publishing_limit",
+        params={"fields": "quota_usage,config", "access_token": token},
+        timeout=30,
+    )
+    return raise_for_api(resp, "Threads 投稿上限の確認")
