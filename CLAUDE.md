@@ -43,6 +43,8 @@
 ## 無料占いページ（web/uranai/ → https://lunadivination123-create.github.io/luna-autopost/uranai/）
 - `build-site` が `web/` を丸ごと `site/` にコピーして公開する（Actions の次回実行で反映）。
 - 文章は `web/uranai/texts.js`（すべてオリジナル。他の占い師の文章は使わない）。変えたら `python tools/check_uranai.py` でNG検査。
-- note記事を公開したら `texts.js` の `ARTICLES` の `url` を埋める（null の記事は出ない）。広告リンク・鑑定の案内はこのページに入れない。
+- note記事の一覧は `web/uranai/articles.js`（ページとThreadsの自動投稿で共用）。記事を公開したら1件足し、`url` と `keywords`（Threadsでその記事を選ぶ言葉）を入れる。JSONとして読むので書式を崩さない。広告リンク・鑑定の案内はこのページに入れない。
 - 月のデータ `web/uranai/moon.js` は 2028-12-31 まで。切れる前に `python tools/moon_data.py 2026-12-01 2030-12-31` で作り直す。
-- SNS投稿には `config/brand.yaml` の `site_link` で、このページのURLを投稿時に自動で足している（Instagramのカルーセル・リールのキャプションと、Threadsの朝の1本）。投稿文（`drafts/*.json`）にはURLを書かない。
+- SNS投稿へのリンクと画像は投稿時に自動で足す（`luna/links.py`、設定は `config/brand.yaml` の `site_link`・`note_link`・`platforms.threads.image_posts`）。投稿文（`drafts/*.json`）にはURLを書かない。
+  - Instagram: カルーセル・リールのキャプションに無料占いページのURL
+  - Threads: 朝＝無料占いページ（リンクカード）、昼＝話題に合うnote記事（合わなければnoteトップ）、夜＝その日のスライド画像

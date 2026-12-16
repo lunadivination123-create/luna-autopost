@@ -28,8 +28,8 @@ import requests
 
 from . import compliance
 from .astro import sky_for
-from .settings import (JST, ROOT, approved_dates, brand, env, ig_caption, is_approved, load_post, parse_date,
-                       post_dir, public_url, save_post, threads_text)
+from .links import ig_caption, threads_plan
+from .settings import JST, ROOT, approved_dates, brand, env, is_approved, load_post, parse_date, post_dir, public_url, save_post
 
 SECRET_KEYS = [
     "ANTHROPIC_API_KEY", "PUBLIC_BASE_URL",
@@ -276,8 +276,15 @@ def cmd_publish(args) -> int:
                 pub = _threads(dry)
                 if not pub:
                     continue
-                text = threads_text(texts[idx], idx, platforms["threads"].get("max_chars", 500))
-                result = pub.text(text, platforms["threads"].get("topic_tag"))
+                item = threads_plan(post)[idx]
+                tag = platforms["threads"].get("topic_tag")
+                if item["images"]:
+                    urls = [public_url(d, f"slides/{i + 1:02d}.jpg") for i in range(len(post["content"]["slides"]))]
+                    if not dry:
+                        _wait_until_public(urls)
+                    result = pub.carousel(urls, item["text"], tag)
+                else:
+                    result = pub.text(item["text"], tag, link=item["link"])
 
             elif platform == "x":
                 if not platforms["x"].get("enabled"):

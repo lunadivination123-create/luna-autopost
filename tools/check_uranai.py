@@ -17,7 +17,7 @@ PAGE = ROOT / "web" / "uranai"
 
 def main() -> int:
     bad = 0
-    for name in ("index.html", "texts.js"):
+    for name in ("index.html", "texts.js", "articles.js"):
         text = (PAGE / name).read_text(encoding="utf-8")
         text = re.sub(r"<style>.*?</style>", "", text, flags=re.S)
         text = re.sub(r"<[^>]+>", " ", text)

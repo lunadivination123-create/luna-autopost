@@ -106,6 +106,15 @@ site_link:
   instagram: true            # カルーセルとリールのキャプション（ハッシュタグの前）に入れる
   threads_posts: [0]         # Threads の何本目に入れるか（0=朝, 1=昼, 2=夜）。3本とも入れるなら [0, 1, 2]
 
+# note記事へのリンク（Threads）。web/uranai/articles.js の keywords で、話題がいちばん合う記事を選ぶ。
+# 合う記事がなければ note のトップページを案内する。リンクを付けた投稿には、記事の見出し画像がカードで出る。
+note_link:
+  threads_posts: [1]         # 昼の1本
+  label: "🕊 noteにくわしく書きました"
+  paid_label: "🕊 noteで占っています（有料記事）"
+  profile_url: "https://note.com/lunadivination"
+  profile_label: "🕊 恋と心の読みもの、noteにまとめています"
+
 # ------------------------------------------------------------
 #  プラットフォーム別の投稿量・ルール
 # ------------------------------------------------------------
@@ -121,6 +130,7 @@ platforms:
     posts_per_day: 3           # 朝・昼・夜
     max_chars: 500
     topic_tag: "占い"          # Threadsはトピックタグ1つ
+    image_posts: [2]           # この本には、その日のInstagramと同じスライド画像を付ける（0=朝, 1=昼, 2=夜）
   x:
     enabled: false             # 自動投稿は従量課金（1投稿 約$0.015）なので切ってある。文章は投稿キットからコピーして手動投稿
                                # 自動にしたくなったら true にして、XのAPIキーを登録する

@@ -1,6 +1,6 @@
 /* Lunaの無料占い — 文章データ（すべてLunaのオリジナル）
  * 変更したら `python tools/check_uranai.py` でNG表現を検査する。
- * 記事を公開したら ARTICLES の url を埋める（null の記事はページに出ない）。
+ * note記事の一覧は articles.js にある（記事を公開したら、そちらに足す）。
  */
 window.LUNA_TEXT = {
   NOTE_PROFILE: "https://note.com/lunadivination",
@@ -8,20 +8,8 @@ window.LUNA_TEXT = {
   THREADS: "https://www.threads.net/@luna28403",
 
   // tags: love = 恋の悩み（タロットの結果に出す）, year = 星座占いの結果に出す
-  ARTICLES: [
-    { title: "彼氏から連絡がこない…何日待つ？ほっとく期間の目安とNG行動", tag: "連絡が来ない", tags: ["love"],
-      url: "https://note.com/lunadivination/n/n6872eaf82474" },
-    { title: "復縁の冷却期間はどのくらい？ケース別の目安と過ごし方", tag: "復縁", tags: ["love"],
-      url: "https://note.com/lunadivination/n/nb881e2ebf177" },
-    { title: "マッチングアプリに疲れた…婚活疲れの原因と休み方", tag: "婚活疲れ", tags: ["love"],
-      url: "https://note.com/lunadivination/n/ndc3c35461bcb" },
-    { title: "誕生石一覧【1月〜12月・全29石】意味と石言葉", tag: "誕生石", tags: [],
-      url: "https://note.com/lunadivination/n/n89a89eb63d99" },
-    { title: "2027年の運勢｜星座×血液型で占う（12星座・4血液型・48タイプ）", tag: "2027年・有料note", tags: ["year"], paid: true,
-      url: "https://note.com/lunadivination/n/n38a190eb9e86" },
-    { title: "はじめまして、Lunaです🌙", tag: "Lunaについて", tags: [],
-      url: "https://note.com/lunadivination/n/n045590ae365b" }
-  ],
+  // note記事の一覧は articles.js（Threadsの自動投稿と共用）
+  ARTICLES: window.LUNA_ARTICLES || [],
 
   SIGNS: [
     { name: "おひつじ座", sym: "♈", range: "3/21〜4/19" },

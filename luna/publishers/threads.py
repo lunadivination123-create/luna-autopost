@@ -54,25 +54,29 @@ class ThreadsPublisher:
                 time.sleep(20)
         raise PublishError("Threads の公開に失敗しました")
 
-    def text(self, text: str, topic_tag: str | None = None) -> str:
-        if self.dry_run:
-            print(f"    [dry-run] Threads テキスト {len(text)}字: {text[:40]}…")
-            return "dry-run"
-        data = {"media_type": "TEXT", "text": text}
-        if topic_tag:
-            data["topic_tag"] = topic_tag
-        try:
-            container = self._post(f"{self.user_id}/threads", data, "Threads 投稿の作成")
-        except PublishError:
-            if not topic_tag:
-                raise
-            data.pop("topic_tag")
-            container = self._post(f"{self.user_id}/threads", data, "Threads 投稿の作成")
-        self._wait(container["id"])
-        time.sleep(10)
-        return self._publish(container["id"])
+    def _create(self, data: dict, optional: tuple[str, ...], where: str) -> str:
+        """投稿を作る。optional の項目（リンクカード・トピックタグ）で断られたら、外してやり直す。"""
+        data = {k: v for k, v in data.items() if v is not None}
+        while True:
+            try:
+                return self._post(f"{self.user_id}/threads", data, where)["id"]
+            except PublishError:
+                extra = [k for k in optional if k in data]
+                if not extra:
+                    raise
+                data.pop(extra[0])
 
-    def carousel(self, image_urls: list[str], text: str) -> str:
+    def text(self, text: str, topic_tag: str | None = None, link: str | None = None) -> str:
+        if self.dry_run:
+            print(f"    [dry-run] Threads テキスト {len(text)}字{'（リンクカード: ' + link + '）' if link else ''}: {text[:40]}…")
+            return "dry-run"
+        data = {"media_type": "TEXT", "text": text, "link_attachment": link, "topic_tag": topic_tag}
+        cid = self._create(data, ("link_attachment", "topic_tag"), "Threads 投稿の作成")
+        self._wait(cid)
+        time.sleep(10)
+        return self._publish(cid)
+
+    def carousel(self, image_urls: list[str], text: str, topic_tag: str | None = None) -> str:
         if self.dry_run:
             print(f"    [dry-run] Threads カルーセル {len(image_urls)}枚: {text[:40]}…")
             return "dry-run"
@@ -86,13 +90,14 @@ class ThreadsPublisher:
             children.append(c["id"])
         for cid in children:
             self._wait(cid)
-        parent = self._post(
-            f"{self.user_id}/threads",
-            {"media_type": "CAROUSEL", "children": ",".join(children), "text": text},
+        parent = self._create(
+            {"media_type": "CAROUSEL", "children": ",".join(children), "text": text, "topic_tag": topic_tag},
+            ("topic_tag",),
             "Threads カルーセルの作成",
         )
-        self._wait(parent["id"])
-        return self._publish(parent["id"])
+        self._wait(parent)
+        time.sleep(10)
+        return self._publish(parent)
 
 
 def whoami(token: str) -> dict:

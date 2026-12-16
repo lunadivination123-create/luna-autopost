@@ -1,0 +1,15 @@
+/* note記事の一覧。無料占いページ（texts.js）と、Threadsの自動投稿（luna/links.py）の両方が読む。
+ * 記事を公開したら、ここに1件足す（url が null の記事は、どちらにも出ない）。
+ * 下の [ … ] は JSON として読むので、キーも文字列も "…" で囲み、最後の要素のあとにカンマを付けないこと。
+ * - tags     : "love" = タロットの結果に出す / "year" = 星座占いの結果に出す
+ * - keywords : Threadsの昼の投稿（とその日のテーマ）にこの言葉があれば、この記事のリンクを付ける。空なら付けない
+ * - paid     : 有料記事なら true（「有料記事」と明記して案内する）
+ */
+window.LUNA_ARTICLES = [
+  {"title": "彼氏から連絡がこない…何日待つ？ほっとく期間の目安とNG行動", "tag": "連絡が来ない", "tags": ["love"], "url": "https://note.com/lunadivination/n/n6872eaf82474", "keywords": ["連絡", "返信", "既読", "未読", "LINE"]},
+  {"title": "復縁の冷却期間はどのくらい？ケース別の目安と過ごし方", "tag": "復縁", "tags": ["love"], "url": "https://note.com/lunadivination/n/nb881e2ebf177", "keywords": ["復縁", "元彼", "元カレ", "元恋人", "別れ", "冷却期間", "やり直"]},
+  {"title": "マッチングアプリに疲れた…婚活疲れの原因と休み方", "tag": "婚活疲れ", "tags": ["love"], "url": "https://note.com/lunadivination/n/ndc3c35461bcb", "keywords": ["婚活", "マッチングアプリ", "結婚相談所", "出会いがない"]},
+  {"title": "誕生石一覧【1月〜12月・全29石】意味と石言葉", "tag": "誕生石", "tags": [], "url": "https://note.com/lunadivination/n/n89a89eb63d99", "keywords": ["誕生石", "パワーストーン", "天然石", "石言葉"]},
+  {"title": "2027年の運勢｜星座×血液型で占う（12星座・4血液型・48タイプ）", "tag": "2027年・有料note", "tags": ["year"], "paid": true, "url": "https://note.com/lunadivination/n/n38a190eb9e86", "keywords": ["2027", "来年", "年末", "新しい年", "血液型"]},
+  {"title": "はじめまして、Lunaです🌙", "tag": "Lunaについて", "tags": [], "url": "https://note.com/lunadivination/n/n045590ae365b", "keywords": []}
+];
