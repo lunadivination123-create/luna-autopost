@@ -41,9 +41,18 @@ class ThreadsPublisher:
             time.sleep(5)
         raise PublishError("Threads の処理がタイムアウトしました")
 
-    def _publish(self, creation_id: str) -> str:
-        data = self._post(f"{self.user_id}/threads_publish", {"creation_id": creation_id}, "Threads 公開")
-        return data["id"]
+    def _publish(self, creation_id: str, tries: int = 4) -> str:
+        # 作ったばかりの投稿は、Threads 側の準備ができるまで「見つからない」（code=24）と返されることがある。
+        # 公式の目安は「作成から平均30秒待ってから公開」。少し待ってやり直す（見つからない＝未公開なので二重投稿にはならない）。
+        for attempt in range(tries):
+            try:
+                data = self._post(f"{self.user_id}/threads_publish", {"creation_id": creation_id}, "Threads 公開")
+                return data["id"]
+            except PublishError as e:
+                if "code=24" not in str(e) or attempt == tries - 1:
+                    raise
+                time.sleep(20)
+        raise PublishError("Threads の公開に失敗しました")
 
     def text(self, text: str, topic_tag: str | None = None) -> str:
         if self.dry_run:
@@ -59,6 +68,8 @@ class ThreadsPublisher:
                 raise
             data.pop("topic_tag")
             container = self._post(f"{self.user_id}/threads", data, "Threads 投稿の作成")
+        self._wait(container["id"])
+        time.sleep(10)
         return self._publish(container["id"])
 
     def carousel(self, image_urls: list[str], text: str) -> str:
