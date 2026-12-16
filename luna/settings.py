@@ -24,6 +24,32 @@ def brand() -> dict:
         return yaml.safe_load(f)
 
 
+def site_link_text() -> str:
+    """無料占いページへのリンク行（設定がなければ空文字）。"""
+    sl = brand().get("site_link") or {}
+    if not sl.get("url"):
+        return ""
+    return f"{(sl.get('label') or '').strip()}\n{sl['url']}".strip()
+
+
+def ig_caption(body: str, hashtags: list[str]) -> str:
+    """Instagram のキャプション = 本文 + 無料占いページのリンク + ハッシュタグ。"""
+    sl = brand().get("site_link") or {}
+    link = site_link_text() if sl.get("instagram", True) else ""
+    tags = " ".join("#" + t for t in hashtags)
+    return "\n\n".join(part for part in (body.strip(), link, tags) if part)
+
+
+def threads_text(text: str, idx: int, max_chars: int = 500) -> str:
+    """Threads の idx 本目（0=朝）。設定された本にだけリンクを足す。文字数を超えるときは足さない。"""
+    sl = brand().get("site_link") or {}
+    link = site_link_text()
+    if not link or idx not in (sl.get("threads_posts") or []):
+        return text
+    out = f"{text.rstrip()}\n\n{link}"
+    return out if len(out) <= max_chars else text
+
+
 def env(name: str, default: str | None = None) -> str | None:
     value = os.environ.get(name)
     return value if value not in (None, "") else default

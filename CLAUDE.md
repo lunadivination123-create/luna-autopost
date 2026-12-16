@@ -45,3 +45,4 @@
 - 文章は `web/uranai/texts.js`（すべてオリジナル。他の占い師の文章は使わない）。変えたら `python tools/check_uranai.py` でNG検査。
 - note記事を公開したら `texts.js` の `ARTICLES` の `url` を埋める（null の記事は出ない）。広告リンク・鑑定の案内はこのページに入れない。
 - 月のデータ `web/uranai/moon.js` は 2028-12-31 まで。切れる前に `python tools/moon_data.py 2026-12-01 2030-12-31` で作り直す。
+- SNS投稿には `config/brand.yaml` の `site_link` で、このページのURLを投稿時に自動で足している（Instagramのカルーセル・リールのキャプションと、Threadsの朝の1本）。投稿文（`drafts/*.json`）にはURLを書かない。

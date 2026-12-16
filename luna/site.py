@@ -13,7 +13,7 @@ import html
 import shutil
 
 from .render import render_post
-from .settings import CONTENT_DIR, SITE_DIR, brand, is_approved, load_post
+from .settings import CONTENT_DIR, SITE_DIR, brand, ig_caption, is_approved, load_post, threads_text
 from .video import make_reel
 
 WEEKDAYS = "月火水木金土日"
@@ -67,9 +67,8 @@ def _card(d: dt.date) -> str:
         f'<img src="{d.isoformat()}/slides/{i + 1:02d}.jpg" loading="lazy" alt="slide {i + 1}">'
         for i in range(len(c["slides"]))
     )
-    ig_tags = " ".join("#" + t for t in c["instagram_hashtags"])
     tt_tags = " ".join("#" + t for t in c["tiktok_hashtags"])
-    threads = "".join(_copy_block(f"Threads {['朝', '昼', '夜'][i] if i < 3 else i + 1}", t) for i, t in enumerate(c["threads_posts"]))
+    threads = "".join(_copy_block(f"Threads {['朝', '昼', '夜'][i] if i < 3 else i + 1}", threads_text(t, i)) for i, t in enumerate(c["threads_posts"]))
     xs = "".join(_copy_block(f"X {['朝', '夜'][i] if i < 2 else i + 1}", t) for i, t in enumerate(c["x_posts"]))
     video = (
         f'<video src="{d.isoformat()}/reel.mp4" poster="{d.isoformat()}/slides/01.jpg" controls playsinline preload="none"></video>'
@@ -84,7 +83,7 @@ def _card(d: dt.date) -> str:
   <h3>TikTok キット</h3>
   {video}
   {_copy_block('TikTok キャプション', c['tiktok_caption'] + chr(10) + chr(10) + tt_tags)}
-  <details><summary>Instagram キャプション</summary>{_copy_block('Instagram', c['instagram_caption'] + chr(10) + chr(10) + ig_tags)}</details>
+  <details><summary>Instagram キャプション</summary>{_copy_block('Instagram', ig_caption(c['instagram_caption'], c['instagram_hashtags']))}</details>
   <details><summary>Threads / X</summary>{threads}{xs}</details>
 </section>"""
 

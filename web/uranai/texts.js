@@ -11,10 +11,14 @@ window.LUNA_TEXT = {
   ARTICLES: [
     { title: "彼氏から連絡がこない…何日待つ？ほっとく期間の目安とNG行動", tag: "連絡が来ない", tags: ["love"],
       url: "https://note.com/lunadivination/n/n6872eaf82474" },
-    { title: "復縁の冷却期間はどのくらい？ケース別の目安と過ごし方", tag: "復縁", tags: ["love"], url: null },
-    { title: "マッチングアプリに疲れた…婚活疲れの原因と休み方", tag: "婚活疲れ", tags: ["love"], url: null },
-    { title: "誕生石一覧【1月〜12月・全29石】意味と石言葉", tag: "誕生石", tags: [], url: null },
-    { title: "2027年の運勢｜星座×血液型で占う（12星座・4血液型・48タイプ）", tag: "2027年・有料note", tags: ["year"], url: null, paid: true },
+    { title: "復縁の冷却期間はどのくらい？ケース別の目安と過ごし方", tag: "復縁", tags: ["love"],
+      url: "https://note.com/lunadivination/n/nb881e2ebf177" },
+    { title: "マッチングアプリに疲れた…婚活疲れの原因と休み方", tag: "婚活疲れ", tags: ["love"],
+      url: "https://note.com/lunadivination/n/ndc3c35461bcb" },
+    { title: "誕生石一覧【1月〜12月・全29石】意味と石言葉", tag: "誕生石", tags: [],
+      url: "https://note.com/lunadivination/n/n89a89eb63d99" },
+    { title: "2027年の運勢｜星座×血液型で占う（12星座・4血液型・48タイプ）", tag: "2027年・有料note", tags: ["year"], paid: true,
+      url: "https://note.com/lunadivination/n/n38a190eb9e86" },
     { title: "はじめまして、Lunaです🌙", tag: "Lunaについて", tags: [],
       url: "https://note.com/lunadivination/n/n045590ae365b" }
   ],

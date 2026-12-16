@@ -28,7 +28,8 @@ import requests
 
 from . import compliance
 from .astro import sky_for
-from .settings import JST, ROOT, approved_dates, brand, env, is_approved, load_post, parse_date, post_dir, public_url, save_post
+from .settings import (JST, ROOT, approved_dates, brand, env, ig_caption, is_approved, load_post, parse_date,
+                       post_dir, public_url, save_post, threads_text)
 
 SECRET_KEYS = [
     "ANTHROPIC_API_KEY", "PUBLIC_BASE_URL",
@@ -91,13 +92,11 @@ def _wait_until_public(urls: list[str], timeout: int = 420) -> None:
 
 
 def _ig_caption(c: dict) -> str:
-    tags = " ".join("#" + t for t in c["instagram_hashtags"])
-    return f"{c['instagram_caption']}\n\n{tags}".strip()
+    return ig_caption(c["instagram_caption"], c["instagram_hashtags"])
 
 
 def _reel_caption(c: dict) -> str:
-    tags = " ".join("#" + t for t in c["instagram_hashtags"])
-    return f"{c['tiktok_caption']}\n\n{tags}".strip()
+    return ig_caption(c["tiktok_caption"], c["instagram_hashtags"])
 
 
 # ---------------------------------------------------------------- commands
@@ -277,7 +276,8 @@ def cmd_publish(args) -> int:
                 pub = _threads(dry)
                 if not pub:
                     continue
-                result = pub.text(texts[idx], platforms["threads"].get("topic_tag"))
+                text = threads_text(texts[idx], idx, platforms["threads"].get("max_chars", 500))
+                result = pub.text(text, platforms["threads"].get("topic_tag"))
 
             elif platform == "x":
                 if not platforms["x"].get("enabled"):
