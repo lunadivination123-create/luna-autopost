@@ -1,9 +1,10 @@
 """公開用サイト（GitHub Pages）を作る。
 
-役割は3つ:
+役割は4つ:
 1. Instagram / Threads が画像・動画を取りに来る公開URL
 2. 投稿前の確認ページ（承認モードのとき）
 3. TikTok用キット（スマホで開いて動画を保存→キャプションをコピー→TikTokに投稿）
+4. 無料占いページ（web/ をそのまま公開。web/uranai/ → …/luna-autopost/uranai/）
 """
 from __future__ import annotations
 
@@ -22,6 +23,9 @@ def build_site(dates: list[dt.date], with_video: bool = True) -> list[dt.date]:
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)
     SITE_DIR.mkdir(parents=True)
+    web = SITE_DIR.parent / "web"  # 手書きの公開ページ（無料占いなど）
+    if web.exists():
+        shutil.copytree(web, SITE_DIR, dirs_exist_ok=True)
     built: list[dt.date] = []
     for d in dates:
         post = load_post(d)

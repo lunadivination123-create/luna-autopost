@@ -32,3 +32,16 @@
 - `luna/generator.py` … 書くときのルール（`_system_prompt`）。`brief` もここから作られる
 - `luna/compliance.py` … NG表現と文字数のチェック
 - `luna/manual.py` … 週1まとめ作成（`brief` / `save`）
+
+## note 記事を作るとき（手動投稿・A8リンク入り）
+1. ラッコキーワードで狙うKWを決め、上位記事の見出しを抽出（`headline` の frequentHeadlines）。タイトルと大見出し・小見出しにKWを入れ、上位記事が扱う論点はすべてカバーする。
+2. 下書きは `drafts/note/NN_タイトル.txt`（gitignore 済み）。書式は `tools/note_html.py` の冒頭コメントのとおり。本文1行目は必ず「※この記事にはアフィリエイト広告（PR）を含みます。」
+3. 本文を `luna.compliance.find_ng` で検査（体験談の捏造・効果の断定・不安をあおる表現は書かない）。
+4. 画像は `python tools/note_art.py drafts/note/NN_images.json`（1記事5〜6枚＋リンク用ボタン）。広告主のバナーやLP画像は使わない。
+5. `python tools/note_html.py drafts/note/NN_*.txt <Downloads/Luna_note/記事フォルダ>` でコピペ用ページを作り、ユーザーに渡す。note への公開はユーザーが行う。
+
+## 無料占いページ（web/uranai/ → https://lunadivination123-create.github.io/luna-autopost/uranai/）
+- `build-site` が `web/` を丸ごと `site/` にコピーして公開する（Actions の次回実行で反映）。
+- 文章は `web/uranai/texts.js`（すべてオリジナル。他の占い師の文章は使わない）。変えたら `python tools/check_uranai.py` でNG検査。
+- note記事を公開したら `texts.js` の `ARTICLES` の `url` を埋める（null の記事は出ない）。広告リンク・鑑定の案内はこのページに入れない。
+- 月のデータ `web/uranai/moon.js` は 2028-12-31 まで。切れる前に `python tools/moon_data.py 2026-12-01 2030-12-31` で作り直す。

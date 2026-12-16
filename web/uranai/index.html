@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lunaの無料占い｜今日の星座占い・タロット3枚引き・月の満ち欠け</title>
+<meta name="description" content="登録なし・無料。今日の月の満ち欠けと月の星座から読む12星座占い、タロット3枚引き（過去・現在・未来）、今日の一枚。星読みセラピストLunaが、恋と心の悩みにそっと寄り添います。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lunaの無料占い｜今日の星とタロット">
+<meta property="og:description" content="登録なし・無料。今日の月から読む12星座占いと、タロット3枚引き。">
+<meta property="og:url" content="https://lunadivination123-create.github.io/luna-autopost/uranai/">
+<meta property="og:image" content="https://lunadivination123-create.github.io/luna-autopost/uranai/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161336">
+<link rel="icon" href="luna.png">
+<style>
+:root{
+  --bg1:#161336; --bg2:#3e2c60; --gold:#e9c880; --gold2:#d6ae60; --cream:#f8f2e8;
+  --lav:#ccbef2; --muted:#a89ecc; --ink:#221b48; --panel:rgba(255,255,255,.06); --line:rgba(233,200,128,.32);
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;color:var(--cream);font-family:var(--sans);line-height:1.8;font-size:16px;
+  background:linear-gradient(180deg,var(--bg1) 0%,#241d4d 45%,var(--bg2) 100%) fixed;min-height:100vh;
+  -webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;z-index:0;
+  background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff 50%,transparent 51%),
+  radial-gradient(1.4px 1.4px at 58% 34%,var(--gold) 50%,transparent 51%),radial-gradient(1px 1px at 30% 62%,#fff 50%,transparent 51%),
+  radial-gradient(1.2px 1.2px at 88% 70%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 8% 86%,var(--lav) 50%,transparent 51%),
+  radial-gradient(1.3px 1.3px at 66% 90%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 42% 8%,var(--lav) 50%,transparent 51%)}
+a{color:var(--gold)}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:0 18px 40px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(22,19,54,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line)}
+header.top .bar{max-width:640px;margin:0 auto;padding:10px 18px 6px;display:flex;align-items:center;gap:10px}
+header.top img{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold)}
+header.top .brand{font-family:var(--serif);font-size:17px;letter-spacing:.04em}
+header.top .brand small{display:block;font-family:var(--sans);font-size:11px;color:var(--muted);letter-spacing:.02em;line-height:1.2}
+nav.chips{max-width:640px;margin:0 auto;padding:0 12px 9px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:0 0 auto;font-size:13px;text-decoration:none;color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--panel)}
+.hero{text-align:center;padding:34px 0 10px}
+.kicker{display:inline-block;color:var(--gold);font-size:13px;letter-spacing:.18em;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2px 14px}
+h1{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.35;margin:14px 0 6px;letter-spacing:.04em}
+h1 .gold{color:var(--gold)}
+.lead{color:var(--lav);margin:0 auto;max-width:30em}
+section{margin-top:34px}
+h2{font-family:var(--serif);font-weight:600;font-size:24px;margin:0 0 4px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+h2::before{content:"\2726";color:var(--gold);font-size:16px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.moon{display:flex;gap:18px;align-items:center}
+.moon svg{flex:0 0 108px;width:108px;height:108px;filter:drop-shadow(0 0 18px rgba(233,200,128,.35))}
+.moon .date{color:var(--muted);font-size:13px}
+.moon .name{font-family:var(--serif);font-size:26px;line-height:1.3;margin:2px 0}
+.moon .age{color:var(--lav);font-size:14px}
+.moon-more{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:15px}
+.moon-more b{color:var(--gold);font-weight:600}
+.next{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.next span{font-size:13px;color:var(--cream);background:rgba(233,200,128,.1);border:1px solid var(--line);border-radius:10px;padding:3px 10px}
+.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.signs button{font:inherit;color:var(--cream);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 4px 7px;cursor:pointer;line-height:1.35}
+.signs button .s{display:block;color:var(--gold);font-size:22px;font-family:"Segoe UI Symbol","Apple Symbols",var(--serif)}
+.signs button .n{display:block;font-size:14px;font-weight:600}
+.signs button .r{display:block;font-size:11px;color:var(--muted)}
+.signs button[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.signs button[aria-pressed="true"] .s,.signs button[aria-pressed="true"] .r{color:var(--ink)}
+.result{margin-top:16px}
+.result h3{font-family:var(--serif);font-size:21px;margin:0 0 6px;color:var(--gold);font-weight:600}
+.result p{margin:8px 0}
+.row{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:15px}
+.row .k{flex:0 0 auto;font-size:12px;color:var(--ink);background:var(--gold);border-radius:6px;padding:1px 8px;margin-top:3px;font-weight:600}
+.swatch{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid rgba(255,255,255,.5)}
+.special{margin-top:10px;background:rgba(204,190,242,.12);border-left:3px solid var(--lav);padding:8px 12px;border-radius:6px;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;font-size:16px;cursor:pointer;
+  color:var(--ink);background:linear-gradient(180deg,#f6e0aa,var(--gold2));border:0;border-radius:999px;padding:12px 28px;text-decoration:none;
+  box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);box-shadow:none}
+.center{text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 16px}
+.slot{text-align:center}
+.slot .pos{color:var(--gold);font-size:13px;letter-spacing:.2em;margin-bottom:6px}
+.tcard{perspective:900px;aspect-ratio:3/5;width:100%;max-width:150px;margin:0 auto}
+.tcard .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.tcard.open .in{transform:rotateY(180deg)}
+.tcard .face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.tcard .back{background:repeating-linear-gradient(45deg,#2a2160 0 10px,#231b52 10px 20px)}
+.tcard .back::after{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:8px}
+.tcard .back .m{font-size:38px;color:var(--gold);font-family:var(--serif)}
+.tcard .back .st{color:var(--gold);font-size:11px;letter-spacing:.5em;margin-top:6px}
+.tcard .front{transform:rotateY(180deg);background:radial-gradient(circle at 50% 38%,#4a3a86 0%,#211a4e 70%);padding:8px 4px}
+.tcard .front::after{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:8px}
+.tcard .front .no{font-family:var(--serif);color:var(--gold);font-size:15px;letter-spacing:.1em}
+.tcard .front .orn{color:var(--gold);font-size:30px;line-height:1;margin:10px 0}
+.tcard .front .nm{font-family:var(--serif);font-size:17px;font-weight:600;line-height:1.3;text-align:center;word-break:keep-all}
+.tcard .front .kw{font-size:10.5px;color:var(--lav);margin-top:6px;text-align:center;line-height:1.4;padding:0 4px;word-break:keep-all;overflow-wrap:anywhere}
+.reading{margin-top:6px}
+.reading .item{padding:14px 0;border-top:1px dashed var(--line)}
+.reading .item:first-child{border-top:0}
+.reading .t{font-family:var(--serif);font-size:18px;color:var(--gold)}
+.reading .kwl{font-size:13px;color:var(--lav);margin-top:2px}
+.reading .t small{font-family:var(--sans);font-size:12px;color:var(--ink);background:var(--gold);border-radius:6px;padding:1px 8px;margin-right:8px;vertical-align:2px}
+.today{display:flex;gap:18px;align-items:center}
+.today .tcard{flex:0 0 120px;max-width:120px;margin:0}
+.cta{margin-top:18px;padding:16px;border-radius:14px;background:rgba(233,200,128,.08);border:1px solid var(--line)}
+.cta p{margin:0 0 10px;font-size:15px}
+.links{display:grid;gap:10px}
+.art{display:block;text-decoration:none;color:var(--cream);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.art .tag{display:inline-block;font-size:12px;color:var(--ink);background:var(--gold);border-radius:999px;padding:0 10px;margin-bottom:4px;font-weight:600}
+.art .tl{display:block;font-weight:600;line-height:1.5}
+.art .go{display:block;font-size:13px;color:var(--gold);margin-top:2px}
+.about{display:flex;gap:16px;align-items:center}
+.about img{width:88px;height:88px;border-radius:50%;border:2px solid var(--gold);flex:0 0 88px}
+.about .nm{font-family:var(--serif);font-size:22px}
+.about .role{color:var(--gold);font-size:14px}
+.sns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+details{border-top:1px dashed var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0 0;color:var(--lav);font-size:15px}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:12.5px;padding:10px 18px 40px;max-width:640px;margin:0 auto}
+.hide{display:none!important}
+@media (max-width:380px){h1{font-size:29px}.moon svg{flex-basis:88px;width:88px;height:88px}.tcard .front .nm{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.tcard .in{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar"><img src="luna.png" alt=""><div class="brand">Lunaの無料占い<small>癒しの星読みセラピスト</small></div></div>
+  <nav class="chips" aria-label="ページ内メニュー">
+    <a href="#moon">今日の月</a><a href="#sign">星座占い</a><a href="#tarot">タロット3枚引き</a><a href="#one">今日の一枚</a><a href="#note">noteで読む</a><a href="#about">Lunaについて</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="kicker">登録なし・無料</span>
+    <h1>今夜のあなたに、<br><span class="gold">星からの小さなヒントを</span></h1>
+    <p class="lead">月の満ち欠けと星の位置、そしてタロットで、恋と心のもやもやをそっと整えます。気になるところから、どうぞ。</p>
+  </div>
+
+  <section id="moon">
+    <h2>今日の月</h2>
+    <p class="sub">天文計算で求めた、日本時間・正午の月です。</p>
+    <div class="panel" id="moonPanel">
+      <div class="moon">
+        <svg viewBox="0 0 100 100" aria-hidden="true" id="moonSvg"></svg>
+        <div>
+          <div class="date" id="moonDate"></div>
+          <div class="name" id="moonName"></div>
+          <div class="age" id="moonAge"></div>
+        </div>
+      </div>
+      <div class="moon-more">
+        <div id="moonSign"></div>
+        <div id="moonPhase" style="margin-top:6px"></div>
+        <div class="next" id="moonNext"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sign">
+    <h2>12星座占い</h2>
+    <p class="sub">あなたの星座を選ぶと、今日の月の位置から読んだ運勢が出ます。</p>
+    <div class="signs" id="signGrid"></div>
+    <div class="panel result hide" id="signResult" aria-live="polite"></div>
+  </section>
+
+  <section id="tarot">
+    <h2>タロット3枚引き</h2>
+    <p class="sub">気になっていることを心に思い浮かべてから、カードを引いてください。過去・現在・未来の流れを読みます。</p>
+    <div class="cards" id="spread"></div>
+    <div class="center"><button class="btn" id="drawBtn" type="button">カードを引く</button></div>
+    <div class="panel result hide" id="tarotResult" aria-live="polite"></div>
+  </section>
+
+  <section id="one">
+    <h2>今日の一枚</h2>
+    <p class="sub">一日一回、あなたへのメッセージカード。引いたカードは今日いっぱい、この端末に残ります。</p>
+    <div class="panel">
+      <div class="today">
+        <div class="tcard" id="oneCard"></div>
+        <div id="oneText"><p style="margin:0">深呼吸をひとつして、カードに触れてみてください。</p>
+          <button class="btn" id="oneBtn" type="button" style="margin-top:12px">今日の一枚を引く</button></div>
+      </div>
+      <div id="oneMore"></div>
+    </div>
+  </section>
+
+  <section id="note">
+    <h2>悩みから読む</h2>
+    <p class="sub">もう少し深く知りたい方へ。Lunaがnoteで、テーマごとにくわしく書いています。</p>
+    <div class="links" id="noteLinks"></div>
+    <p class="center" style="margin-top:14px"><a class="btn ghost" id="noteAll" target="_blank" rel="noopener">Lunaのnoteをすべて見る</a></p>
+  </section>
+
+  <section id="about">
+    <h2>Lunaについて</h2>
+    <div class="panel">
+      <div class="about">
+        <img src="luna.png" alt="Luna">
+        <div><div class="nm">Luna（ルナ）</div><div class="role">癒しの星読みセラピスト</div></div>
+      </div>
+      <p>心理占星術・タロット・数秘術で、恋と心の悩みにそっと寄り添っています。連絡が来ない不安、復縁、片思い…ひとりで抱えなくて大丈夫。毎日の星と心のメッセージは、InstagramとThreadsでお届けしています。</p>
+      <div class="sns">
+        <a class="btn ghost" id="igLink" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn ghost" id="thLink" target="_blank" rel="noopener">Threads</a>
+        <a class="btn ghost" id="ntLink" target="_blank" rel="noopener">note</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>よくある質問</h2>
+    <div class="panel">
+      <details><summary>本当に無料ですか？</summary><p>はい、すべて無料です。会員登録やメールアドレスの入力もありません。</p></details>
+      <details><summary>星座占いは毎日変わりますか？</summary><p>その日の月がいる星座と、あなたの星座との関係から読んでいます。月はおよそ2〜3日で次の星座へ移るため、テーマは数日ごとに、「今日のひとこと」とラッキーカラーは毎日変わります。</p></details>
+      <details><summary>タロットは何度引いてもいいですか？</summary><p>はい。ただ、同じ質問で何度も引くと迷いが増えることもあります。最初に出たカードのメッセージを、まずは大切にしてみてください。</p></details>
+      <details><summary>入力した内容は保存されますか？</summary><p>選んだ星座と今日の一枚は、次に開いたときのためにこの端末の中にだけ保存されます。どこにも送信されません。</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  占いは、心を整えるためのヒントです。未来を決めつけるものではありません。<br>
+  体や心の不調、お金や法律のことは、それぞれの専門家にご相談ください。<br><br>
+  © 2026 Luna　月の位置は天文計算（日本時間・正午）にもとづいています。
+</footer>
+
+<script src="moon.js"></script>
+<script src="texts.js"></script>
+<script>
+(function(){
+  "use strict";
+  var T = window.LUNA_TEXT, M = window.LUNA_MOON;
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+  var store = {
+    get: function(k){ try { return localStorage.getItem("luna_" + k); } catch(e) { return null; } },
+    set: function(k, v){ try { localStorage.setItem("luna_" + k, v); } catch(e) {} }
+  };
+
+  // 日本時間の「今日」
+  var now = new Date(Date.now() + 9 * 3600 * 1000);
+  var Y = now.getUTCFullYear(), Mo = now.getUTCMonth() + 1, D = now.getUTCDate();
+  var todayKey = Y + "-" + ("0" + Mo).slice(-2) + "-" + ("0" + D).slice(-2);
+  var WD = "日月火水木金土".charAt(now.getUTCDay());
+  var dateLabel = Y + "年" + Mo + "月" + D + "日（" + WD + "）";
+
+  function hash(s){ var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rnd(n){ var a = new Uint32Array(1); (window.crypto || window.msCrypto).getRandomValues(a); return a[0] % n; }
+  function mdLabel(iso){ var p = iso.split("T")[0].split("-"); return (+p[1]) + "月" + (+p[2]) + "日"; }
+
+  // ---------- 今日の月 ----------
+  var moonToday = null;
+  (function(){
+    if (!M) { $("moon").classList.add("hide"); return; }
+    var s = M.start.split("-");
+    var idx = Math.round((Date.UTC(Y, Mo - 1, D) - Date.UTC(+s[0], +s[1] - 1, +s[2])) / 86400000);
+    var d = M.days[idx];
+    if (!d) { $("moon").classList.add("hide"); return; }
+    moonToday = { sign: d[0], age: d[1], ill: d[2] };
+    var phase = T.PHASES.filter(function(p){ return d[1] < p[0]; })[0] || T.PHASES[T.PHASES.length - 1];
+    // 新月・満月の当日（日本時間）は名前を合わせる
+    var isNew = M.newMoons.some(function(e){ return e[0].slice(0, 10) === todayKey; });
+    var isFull = M.fullMoons.some(function(e){ return e[0].slice(0, 10) === todayKey; });
+    if (isNew) phase = T.PHASES[0];
+    if (isFull) phase = T.PHASES[4];
+    moonToday.isNew = isNew; moonToday.isFull = isFull;
+    $("moonSvg").innerHTML = moonSvg(d[2] / 100, d[1] < 14.77);
+    $("moonDate").textContent = dateLabel + "の月";
+    $("moonName").textContent = phase[1];
+    $("moonAge").innerHTML = "月齢 約" + d[1].toFixed(1) + "<br>輝いている部分 約" + d[2] + "%";
+    $("moonSign").innerHTML = "今日の月は<b>" + esc(T.SIGNS[d[0]].name) + "</b>。" + esc(T.MOON_SIGN[d[0]]) + "です。";
+    $("moonPhase").textContent = phase[1] + "は、" + phase[2];
+    var nx = [];
+    var nn = M.newMoons.filter(function(e){ return e[0].slice(0, 10) > todayKey; })[0];
+    var fm = M.fullMoons.filter(function(e){ return e[0].slice(0, 10) > todayKey; })[0];
+    if (fm) nx.push([fm[0], "次の満月：" + mdLabel(fm[0]) + "（" + T.SIGNS[fm[1]].name + "）"]);
+    if (nn) nx.push([nn[0], "次の新月：" + mdLabel(nn[0]) + "（" + T.SIGNS[nn[1]].name + "）"]);
+    nx.sort(function(a, b){ return a[0] < b[0] ? -1 : 1; });
+    $("moonNext").innerHTML = nx.map(function(x){ return "<span>" + esc(x[1]) + "</span>"; }).join("");
+  })();
+
+  function moonSvg(k, waxing){
+    var cx = 50, cy = 50, r = 44, rx = Math.abs(1 - 2 * k) * r;
+    var dark = '<circle cx="50" cy="50" r="44" fill="#2b2458" stroke="rgba(233,200,128,.45)" stroke-width="1.5"/>';
+    var path;
+    if (k > 0.985) return '<circle cx="50" cy="50" r="44" fill="#f1d896"/>';
+    if (k < 0.015) return dark;
+    if (waxing) path = "M" + cx + "," + (cy - r) + " A" + r + "," + r + " 0 0,1 " + cx + "," + (cy + r) + " A" + rx + "," + r + " 0 0," + (k > 0.5 ? 1 : 0) + " " + cx + "," + (cy - r) + "Z";
+    else path = "M" + cx + "," + (cy - r) + " A" + r + "," + r + " 0 0,0 " + cx + "," + (cy + r) + " A" + rx + "," + r + " 0 0," + (k > 0.5 ? 0 : 1) + " " + cx + "," + (cy - r) + "Z";
+    return dark + '<path d="' + path + '" fill="#f1d896"/>';
+  }
+
+  // ---------- note記事 ----------
+  var published = T.ARTICLES.filter(function(a){ return a.url; });
+  function artHtml(a){
+    return '<a class="art" href="' + esc(a.url) + '" target="_blank" rel="noopener"><span class="tag">' + esc(a.tag) + "</span>" +
+      '<span class="tl">' + esc(a.title) + '</span><span class="go">' + (a.paid ? "noteで読む（有料記事）→" : "noteで読む →") + "</span></a>";
+  }
+  function ctaFor(tag, lead, fallback){
+    var list = published.filter(function(a){ return a.tags.indexOf(tag) >= 0; });
+    if (!list.length) return '<div class="cta"><p>' + esc(fallback) + '</p><a class="btn ghost" href="' + esc(T.NOTE_PROFILE) + '" target="_blank" rel="noopener">Lunaのnoteを見る</a></div>';
+    return '<div class="cta"><p>' + esc(lead) + '</p><div class="links">' + list.map(artHtml).join("") + "</div></div>";
+  }
+  $("noteLinks").innerHTML = published.map(artHtml).join("");
+  $("noteAll").href = T.NOTE_PROFILE;
+  $("igLink").href = T.INSTAGRAM; $("thLink").href = T.THREADS; $("ntLink").href = T.NOTE_PROFILE;
+
+  // ---------- 12星座占い ----------
+  $("signGrid").innerHTML = T.SIGNS.map(function(s, i){
+    return '<button type="button" data-i="' + i + '" aria-pressed="false"><span class="s">' + s.sym + "︎</span>" +
+      '<span class="n">' + esc(s.name) + '</span><span class="r">' + esc(s.range) + "</span></button>";
+  }).join("");
+  $("signGrid").addEventListener("click", function(e){
+    var b = e.target.closest("button"); if (!b) return;
+    showSign(+b.getAttribute("data-i"), true);
+  });
+  function showSign(i, scroll){
+    [].forEach.call($("signGrid").querySelectorAll("button"), function(b){ b.setAttribute("aria-pressed", String(+b.getAttribute("data-i") === i)); });
+    store.set("sign", String(i));
+    var s = T.SIGNS[i], box = $("signResult"), html = "";
+    var seed = hash(todayKey + ":" + i);
+    var color = T.COLORS[seed % T.COLORS.length], word = T.WORDS[(seed >>> 8) % T.WORDS.length];
+    html += "<h3>" + esc(s.name) + "の今日</h3><div class=\"sub\" style=\"margin:-4px 0 4px\">" + esc(dateLabel) + "</div>";
+    if (moonToday) {
+      var h = T.HOUSES[(moonToday.sign - i + 12) % 12];
+      html += '<div class="row"><span class="k">テーマ</span><span>' + esc(h.room) + "</span></div>";
+      html += "<p>" + esc(h.msg) + "</p>";
+      html += '<div class="row"><span class="k">恋のヒント</span><span>' + esc(h.love) + "</span></div>";
+      html += '<div class="row"><span class="k">開運アクション</span><span>' + esc(h.act) + "</span></div>";
+      if (moonToday.isNew) html += '<div class="special">今日は新月。' + esc(s.name) + "のあなたも、新しく始めたいことや願いごとを、ひとつ書いてみて。</div>";
+      if (moonToday.isFull) html += '<div class="special">今日は満月。これまでの頑張りを受けとって、手放したいことをひとつ決めてみて。</div>';
+    }
+    html += '<div class="row"><span class="k">ラッキーカラー</span><span><i class="swatch" style="background:' + color[1] + '"></i>' + esc(color[0]) + "</span></div>";
+    html += '<div class="row"><span class="k">今日のひとこと</span><span>' + esc(word) + "</span></div>";
+    html += ctaFor("year", "あなたの2027年は、noteの「2027年の運勢」で、星座×血液型の48タイプ別にくわしく読めます。",
+      "星の動きや心の整え方は、Lunaのnoteでくわしく書いています。");
+    box.innerHTML = html; box.classList.remove("hide");
+    if (scroll) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  var savedSign = store.get("sign");
+  if (savedSign !== null && T.SIGNS[+savedSign]) showSign(+savedSign, false);
+
+  // ---------- タロット ----------
+  function backHtml(){ return '<div class="face back"><div class="m">☾</div><div class="st">✦✦✦</div></div>'; }
+  function frontHtml(c){
+    return '<div class="face front"><div class="no">' + esc(c.no) + '</div><div class="orn">✦</div><div class="nm">' + esc(c.name) +
+      '</div><div class="kw">' + esc(c.kw).replace(/・/g, "・<wbr>") + "</div></div>";
+  }
+  var POS = [["過去", "past"], ["現在", "now"], ["未来", "future"]];
+  function renderSpread(cards){
+    $("spread").innerHTML = POS.map(function(p, n){
+      return '<div class="slot"><div class="pos">' + p[0] + '</div><div class="tcard" id="tc' + n + '"><div class="in">' + backHtml() +
+        (cards ? frontHtml(cards[n]) : "") + "</div></div></div>";
+    }).join("");
+  }
+  renderSpread(null);
+  $("drawBtn").addEventListener("click", function(){
+    var pool = T.TAROT.map(function(_, i){ return i; }), pick = [];
+    for (var n = 0; n < 3; n++) pick.push(pool.splice(rnd(pool.length), 1)[0]);
+    var cards = pick.map(function(i){ return T.TAROT[i]; });
+    renderSpread(cards);
+    $("tarotResult").classList.add("hide");
+    cards.forEach(function(_, n){ setTimeout(function(){ $("tc" + n).classList.add("open"); }, 120 + n * 380); });
+    setTimeout(function(){
+      var html = "<h3>あなたへのカードの流れ</h3><div class=\"reading\">" + cards.map(function(c, n){
+        return '<div class="item"><div class="t"><small>' + POS[n][0] + "</small>" + esc(c.name) + '</div><div class="kwl">' + esc(c.kw) + "</div><p>" + esc(c[POS[n][1]]) + "</p></div>";
+      }).join("") + "</div>";
+      html += '<div class="special">Lunaから：' + esc(cards[2].name) + "のカードが、これからのヒントです。小さな行動として「" + esc(cards[2].act) + "」から始めてみてください。</div>";
+      html += ctaFor("love", "恋の不安が続く夜に。同じ悩みを、noteでもう少しくわしく書いています。",
+        "恋と心のもやもやは、Lunaのnoteでもくわしく書いています。");
+      $("tarotResult").innerHTML = html;
+      $("tarotResult").classList.remove("hide");
+      $("drawBtn").textContent = "もう一度引く";
+      $("tarotResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 120 + 3 * 380 + 500);
+  });
+
+  // ---------- 今日の一枚 ----------
+  function showOne(i, animate){
+    var c = T.TAROT[i];
+    $("oneCard").innerHTML = '<div class="in">' + backHtml() + frontHtml(c) + "</div>";
+    setTimeout(function(){ $("oneCard").classList.add("open"); }, animate ? 60 : 0);
+    $("oneText").innerHTML = '<div class="t" style="font-family:var(--serif);font-size:20px;color:var(--gold)">' + esc(c.name) + "</div>" +
+      '<div style="color:var(--lav);font-size:13px">' + esc(c.kw) + "</div><p style=\"margin:8px 0 0\">" + esc(c.today) + "</p>";
+    var share = "https://twitter.com/intent/tweet?text=" + encodeURIComponent("今日の一枚は「" + c.name + "」でした🌙 " + c.today + " #Lunaの無料占い") +
+      "&url=" + encodeURIComponent(location.href.split("#")[0]);
+    $("oneMore").innerHTML = '<div class="row"><span class="k">小さな開運アクション</span><span>' + esc(c.act) + "</span></div>" +
+      '<div class="cta"><p>毎日の星と心のメッセージは、Instagramでお届けしています。</p><div class="sns" style="margin-top:0">' +
+      '<a class="btn" href="' + esc(T.INSTAGRAM) + '" target="_blank" rel="noopener">Instagramを見る</a>' +
+      '<a class="btn ghost" href="' + esc(share) + '" target="_blank" rel="noopener">Xでシェア</a></div></div>';
+  }
+  $("oneCard").innerHTML = '<div class="in">' + backHtml() + "</div>";
+  var savedOne = store.get("one");
+  if (savedOne && savedOne.split("|")[0] === todayKey && T.TAROT[+savedOne.split("|")[1]]) {
+    showOne(+savedOne.split("|")[1], false);
+  } else {
+    var drawOne = function(){
+      var i = rnd(T.TAROT.length);
+      store.set("one", todayKey + "|" + i);
+      showOne(i, true);
+    };
+    $("oneBtn").addEventListener("click", drawOne);
+    $("oneCard").addEventListener("click", function(){ if (!$("oneCard").classList.contains("open")) drawOne(); });
+  }
+})();
+</script>
+</body>
+</html>
