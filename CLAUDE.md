@@ -39,6 +39,8 @@
 3. 本文を `luna.compliance.find_ng` で検査（体験談の捏造・効果の断定・不安をあおる表現は書かない）。
 4. 画像は `python tools/note_art.py drafts/note/NN_images.json`（1記事5〜6枚＋リンク用ボタン）。広告主のバナーやLP画像は使わない。
 5. `python tools/note_html.py drafts/note/NN_*.txt <Downloads/Luna_note/記事フォルダ>` でコピペ用ページを作り、ユーザーに渡す。note への公開はユーザーが行う。
+6. Amazon（Luna用トラッキングID `luna.divination123-22`）は、下書きに `[文字（PR）](amazon:検索キーワード)` または `(amazon:ASIN)` と書くと `note_html.py` がリンクにし、アソシエイト表記も自動で入る。商品画像は使わない。Amazon のサイトは Claude のブラウザから開けない。
+   - 商品を選ぶときは `python tools/amazon_items.py search "キーワード" --rating 4` を先に試す（Creators API、認証情報は .env）。使えれば返ってきた URL をそのまま貼る。`AssociateNotEligible`（直近30日の売上10件未満）なら検索結果リンク `(amazon:キーワード)` にする。
 
 ## 無料占いページ（web/uranai/ → https://lunadivination123-create.github.io/luna-autopost/uranai/）
 - `build-site` が `web/` を丸ごと `site/` にコピーして公開する（Actions の次回実行で反映）。

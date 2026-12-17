@@ -6,6 +6,7 @@
  * - paid     : 有料記事なら true（「有料記事」と明記して案内する）
  */
 window.LUNA_ARTICLES = [
+  {"title": "好きな人が夢に出てくるのはなぜ？夢占いでわかるシーン別の意味", "tag": "夢占い", "tags": ["love"], "url": "https://note.com/lunadivination/n/nbf3f87a060ed", "keywords": ["夢に", "夢を見", "夢で", "夢占い", "片思い"]},
   {"title": "彼氏から連絡がこない…何日待つ？ほっとく期間の目安とNG行動", "tag": "連絡が来ない", "tags": ["love"], "url": "https://note.com/lunadivination/n/n6872eaf82474", "keywords": ["連絡", "返信", "既読", "未読", "LINE"]},
   {"title": "復縁の冷却期間はどのくらい？ケース別の目安と過ごし方", "tag": "復縁", "tags": ["love"], "url": "https://note.com/lunadivination/n/nb881e2ebf177", "keywords": ["復縁", "元彼", "元カレ", "元恋人", "別れ", "冷却期間", "やり直"]},
   {"title": "マッチングアプリに疲れた…婚活疲れの原因と休み方", "tag": "婚活疲れ", "tags": ["love"], "url": "https://note.com/lunadivination/n/ndc3c35461bcb", "keywords": ["婚活", "マッチングアプリ", "結婚相談所", "出会いがない"]},
