@@ -41,6 +41,9 @@
 5. `python tools/note_html.py drafts/note/NN_*.txt <Downloads/Luna_note/記事フォルダ>` でコピペ用ページを作り、ユーザーに渡す。note への公開はユーザーが行う。
 6. Amazon（Luna用トラッキングID `luna.divination123-22`）は、下書きに `[文字（PR）](amazon:検索キーワード)` または `(amazon:ASIN)` と書くと `note_html.py` がリンクにし、アソシエイト表記も自動で入る。商品画像は使わない。Amazon のサイトは Claude のブラウザから開けない。
    - 商品を選ぶときは `python tools/amazon_items.py search "キーワード" --rating 4` を先に試す（Creators API、認証情報は .env）。使えれば返ってきた URL をそのまま貼る。`AssociateNotEligible`（直近30日の売上10件未満）なら検索結果リンク `(amazon:キーワード)` にする。
+7. **どの記事にも** Amazon リンクを2〜3本と、テーマに合う A8 の提携中案件を入れる（医療・相談窓口が中心の記事は除く）。案件とリンクは `Downloads/Luna_note/A8_noteリンク一覧.txt`、記事ごとの割り当ては `記事計画_KW.csv` の「A8案件」「Amazon」列。ボタン画像は `drafts/note/buttons*.json` → `Downloads/Luna_note/buttons/`。
+   - 出会い系（イククル・ワクワクメール・ミントC!J・デジカフェ・ASOBO）: リンクの近くに「18歳未満の方は利用できません」。援助・割り切り・パパ活・「完全無料」「サクラなし」は書かない。
+   - 探偵（探偵の窓口・原一・ALG）: 「不倫」の語は使わない（NG）。不安をあおらない。原一だけに誘導する形にしない。
 
 ## 無料占いページ（web/uranai/ → https://lunadivination123-create.github.io/luna-autopost/uranai/）
 - `build-site` が `web/` を丸ごと `site/` にコピーして公開する（Actions の次回実行で反映）。
