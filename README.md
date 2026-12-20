@@ -1,6 +1,6 @@
 # Luna🌙 占いSNS 自動投稿システム
 
-占い師「Luna🌙星と心の癒し手」の Instagram・Threads・X・TikTok・note の発信を自動化し、フォロワーを増やすための仕組みです。
+占い師「Luna🌙復縁の星読み」の Instagram・Threads・X・TikTok・note の発信を自動化し、フォロワーを増やすための仕組みです。
 
 - 投稿の口調・曜日テーマ → [config/brand.yaml](config/brand.yaml)（ここを編集すると投稿内容が変わります）
 - 計画書と出品文案は公開しないファイルなので、GitHubには置いていません（作業用パソコンの `docs/` にだけあります）。

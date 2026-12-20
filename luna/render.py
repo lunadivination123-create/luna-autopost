@@ -221,7 +221,7 @@ def render_slide(slide: dict, index: int, total: int, seed: str, reel: bool = Fa
 
     if is_cover:
         label = _font("serif", 30)
-        text = "Luna  星と心の癒し手"
+        text = f"Luna  {b.get('tagline', '復縁の星読み')}"
         tw = label.getlength(text)
         d.text(((W - tw) / 2, oy + 110), text, font=label, fill=LAVENDER)
         d.line([(W / 2 - tw / 2 - 90, oy + 130), (W / 2 - tw / 2 - 24, oy + 130)], fill=GOLD, width=2)
