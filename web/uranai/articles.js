@@ -6,6 +6,7 @@
  * - paid     : 有料記事なら true（「有料記事」と明記して案内する）
  */
 window.LUNA_ARTICLES = [
+  {"title": "復縁したい人へ｜復縁する方法6ステップと別れ方別の進め方・LINE例文", "tag": "復縁", "tags": ["love"], "url": "https://note.com/lunadivination/n/nf42c74727288", "keywords": ["復縁したい", "復縁する方法", "復縁の進め方", "復縁のステップ", "復縁の可能性", "復縁", "やり直"]},
   {"title": "彼氏を作る方法｜出会い占いで見る2027年の出会い運と出会いの場所", "tag": "出会い", "tags": ["love", "year"], "url": "https://note.com/lunadivination/n/n38f7cd8844a2", "keywords": ["彼氏が欲しい", "彼氏を作", "彼氏ができ", "出会い", "恋活", "出会い運"]},
   {"title": "元彼が夢に出てくる意味は？夢占いでわかる今の気持ちと復縁のサイン", "tag": "夢占い", "tags": ["love"], "url": "https://note.com/lunadivination/n/na473ffd72df3", "keywords": ["元彼の夢", "元カレの夢", "元彼が夢", "元カレが夢", "昔の恋人の夢"]},
   {"title": "好きな人が夢に出てくるのはなぜ？夢占いでわかるシーン別の意味", "tag": "夢占い", "tags": ["love"], "url": "https://note.com/lunadivination/n/nbf3f87a060ed", "keywords": ["夢に", "夢を見", "夢で", "夢占い", "片思い"]},
