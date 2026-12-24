@@ -7,6 +7,7 @@
  */
 window.LUNA_ARTICLES = [
   {"title": "復縁したい人へ｜復縁する方法6ステップと別れ方別の進め方・LINE例文", "tag": "復縁", "tags": ["love"], "url": "https://note.com/lunadivination/n/nf42c74727288", "keywords": ["復縁したい", "復縁する方法", "復縁の進め方", "復縁のステップ", "復縁の可能性", "復縁", "やり直"]},
+  {"title": "復縁ロードマップ【セルフ版】｜別れ方6タイプ別の進め方と例文集", "tag": "復縁・有料note", "tags": ["love"], "paid": true, "url": "https://note.com/lunadivination/n/n2b17ba36013d", "keywords": ["ロードマップ", "最初の一通", "別れ方", "手放す", "動きどき"]},
   {"title": "彼氏を作る方法｜出会い占いで見る2027年の出会い運と出会いの場所", "tag": "出会い", "tags": ["love", "year"], "url": "https://note.com/lunadivination/n/n38f7cd8844a2", "keywords": ["彼氏が欲しい", "彼氏を作", "彼氏ができ", "出会い", "恋活", "出会い運"]},
   {"title": "元彼が夢に出てくる意味は？夢占いでわかる今の気持ちと復縁のサイン", "tag": "夢占い", "tags": ["love"], "url": "https://note.com/lunadivination/n/na473ffd72df3", "keywords": ["元彼の夢", "元カレの夢", "元彼が夢", "元カレが夢", "昔の恋人の夢"]},
   {"title": "好きな人が夢に出てくるのはなぜ？夢占いでわかるシーン別の意味", "tag": "夢占い", "tags": ["love"], "url": "https://note.com/lunadivination/n/nbf3f87a060ed", "keywords": ["夢に", "夢を見", "夢で", "夢占い", "片思い"]},
@@ -15,6 +16,6 @@ window.LUNA_ARTICLES = [
   {"title": "復縁の冷却期間はどのくらい？ケース別の目安と過ごし方", "tag": "復縁", "tags": ["love"], "url": "https://note.com/lunadivination/n/nb881e2ebf177", "keywords": ["復縁", "元彼", "元カレ", "元恋人", "別れ", "冷却期間", "やり直"]},
   {"title": "マッチングアプリに疲れた…婚活疲れの原因と休み方", "tag": "婚活疲れ", "tags": ["love"], "url": "https://note.com/lunadivination/n/ndc3c35461bcb", "keywords": ["婚活", "マッチングアプリ", "結婚相談所", "出会いがない"]},
   {"title": "誕生石一覧【1月〜12月・全29石】意味と石言葉", "tag": "誕生石", "tags": [], "url": "https://note.com/lunadivination/n/n89a89eb63d99", "keywords": ["誕生石", "パワーストーン", "天然石", "石言葉"]},
-  {"title": "2027年の運勢｜星座×血液型で占う（12星座・4血液型・48タイプ）", "tag": "2027年・有料note", "tags": ["year"], "paid": true, "url": "https://note.com/lunadivination/n/n38a190eb9e86", "keywords": ["2027", "来年", "年末", "新しい年", "血液型"]},
+  {"title": "2027年の運勢｜星座×血液型で占う（12星座・4血液型・48タイプ）", "tag": "2027年・有料note", "tags": ["year"], "paid": true, "url": null, "keywords": ["2027", "来年", "年末", "新しい年", "血液型"]},
   {"title": "はじめまして、Lunaです🌙", "tag": "Lunaについて", "tags": [], "url": "https://note.com/lunadivination/n/n045590ae365b", "keywords": []}
 ];
