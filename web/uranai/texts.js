@@ -4,8 +4,7 @@
  */
 window.LUNA_TEXT = {
   NOTE_PROFILE: "https://note.com/lunadivination",
-  INSTAGRAM: "https://www.instagram.com/luna28403/",
-  THREADS: "https://www.threads.net/@luna28403",
+  TIKTOK: "https://www.tiktok.com/@chat8062",
 
   // tags: love = 恋の悩み（タロットの結果に出す）, year = 星座占いの結果に出す
   // note記事の一覧は articles.js（Threadsの自動投稿と共用）

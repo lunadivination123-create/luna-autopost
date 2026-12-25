@@ -204,10 +204,9 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
         <img src="luna.png" alt="Luna">
         <div><div class="nm">Luna（ルナ）</div><div class="role">復縁の星読み</div></div>
       </div>
-      <p>心理占星術・タロット・数秘術で、恋と心の悩みにそっと寄り添っています。連絡が来ない不安、復縁、片思い…ひとりで抱えなくて大丈夫。毎日の星と心のメッセージは、InstagramとThreadsでお届けしています。</p>
+      <p>心理占星術・タロット・数秘術で、恋と心の悩みにそっと寄り添っています。連絡が来ない不安、復縁、片思い…ひとりで抱えなくて大丈夫。復縁のヒントと星のタイミングは、TikTokとnoteでお届けしています。</p>
       <div class="sns">
-        <a class="btn ghost" id="igLink" target="_blank" rel="noopener">Instagram</a>
-        <a class="btn ghost" id="thLink" target="_blank" rel="noopener">Threads</a>
+        <a class="btn ghost" id="ttLink" target="_blank" rel="noopener">TikTok</a>
         <a class="btn ghost" id="ntLink" target="_blank" rel="noopener">note</a>
       </div>
     </div>
@@ -310,7 +309,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
   }
   $("noteLinks").innerHTML = published.map(artHtml).join("");
   $("noteAll").href = T.NOTE_PROFILE;
-  $("igLink").href = T.INSTAGRAM; $("thLink").href = T.THREADS; $("ntLink").href = T.NOTE_PROFILE;
+  $("ttLink").href = T.TIKTOK; $("ntLink").href = T.NOTE_PROFILE;
 
   // ---------- 12星座占い ----------
   $("signGrid").innerHTML = T.SIGNS.map(function(s, i){
@@ -392,8 +391,8 @@ footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-siz
     var share = "https://twitter.com/intent/tweet?text=" + encodeURIComponent("今日の一枚は「" + c.name + "」でした🌙 " + c.today + " #Lunaの無料占い") +
       "&url=" + encodeURIComponent(location.href.split("#")[0]);
     $("oneMore").innerHTML = '<div class="row"><span class="k">小さな開運アクション</span><span>' + esc(c.act) + "</span></div>" +
-      '<div class="cta"><p>毎日の星と心のメッセージは、Instagramでお届けしています。</p><div class="sns" style="margin-top:0">' +
-      '<a class="btn" href="' + esc(T.INSTAGRAM) + '" target="_blank" rel="noopener">Instagramを見る</a>' +
+      '<div class="cta"><p>カードを選ぶ占いと復縁のヒントは、TikTokでお届けしています。</p><div class="sns" style="margin-top:0">' +
+      '<a class="btn" href="' + esc(T.TIKTOK) + '" target="_blank" rel="noopener">TikTokを見る</a>' +
       '<a class="btn ghost" href="' + esc(share) + '" target="_blank" rel="noopener">Xでシェア</a></div></div>';
   }
   $("oneCard").innerHTML = '<div class="in">' + backHtml() + "</div>";
