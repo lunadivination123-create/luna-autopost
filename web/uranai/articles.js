@@ -19,5 +19,5 @@ window.LUNA_ARTICLES = [
   {"title": "マッチングアプリに疲れた…婚活疲れの原因と休み方", "tag": "婚活疲れ", "tags": ["love"], "url": "https://note.com/lunadivination/n/ndc3c35461bcb", "keywords": ["婚活", "マッチングアプリ", "結婚相談所", "出会いがない"]},
   {"title": "誕生石一覧【1月〜12月・全29石】意味と石言葉", "tag": "誕生石", "tags": [], "url": "https://note.com/lunadivination/n/n89a89eb63d99", "keywords": ["誕生石", "パワーストーン", "天然石", "石言葉"]},
   {"title": "2027年の運勢｜星座×血液型で占う（12星座・4血液型・48タイプ）", "tag": "2027年・有料note", "tags": ["year"], "paid": true, "url": null, "keywords": ["2027", "来年", "年末", "新しい年", "血液型"]},
-  {"title": "はじめまして、Lunaです🌙", "tag": "Lunaについて", "tags": [], "url": "https://note.com/lunadivination/n/n045590ae365b", "keywords": []}
+  {"title": "はじめまして、Lunaです🌙｜忘れられない元彼との再会", "tag": "Lunaについて", "tags": [], "url": "https://note.com/lunadivination/n/n62cdf018574f", "keywords": []}
 ];
